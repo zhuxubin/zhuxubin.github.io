@@ -1,0 +1,29 @@
+---
+import type { Post } from '../lib/posts';
+import { formatDate } from '../lib/posts';
+import { routes } from '../lib/url';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const date = formatDate(post.data.date);
+---
+
+<article class="post-card">
+  <div class="post-card-meta">
+    <time datetime={date}>{date}</time>
+    {
+      post.data.tags.map((tag) => (
+        <a class="tag" href={routes.tag(tag)}>
+          {tag}
+        </a>
+      ))
+    }
+  </div>
+  <h2 class="post-card-title">
+    <a href={routes.post(post.id)}>{post.data.title}</a>
+  </h2>
+  <p class="post-card-desc">{post.data.description}</p>
+</article>

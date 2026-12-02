@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { formatDate, getPublishedPosts, type Post } from '../../lib/posts';
+import { routes } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const date = formatDate(post.data.date);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} type="article">
+  <article class="article-shell">
+    <TableOfContents headings={headings} />
+    <div>
+      <header class="article-header">
+        <h1 class="article-title">{post.data.title}</h1>
+        <div class="article-meta">
+          <time datetime={date}>{date}</time>
+          {
+            post.data.tags.map((tag) => (
+              <a class="tag" href={routes.tag(tag)}>
+                {tag}
+              </a>
+            ))
+          }
+        </div>
+        <p class="article-desc">{post.data.description}</p>
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

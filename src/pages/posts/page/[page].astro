@@ -1,0 +1,36 @@
+---
+import type { Page } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { getPublishedPosts, PAGE_SIZE, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths({ paginate }: { paginate: any }) {
+  const posts = await getPublishedPosts();
+  return paginate(posts, { pageSize: PAGE_SIZE }).filter(
+    (result: { params: { page?: string } }) => Number(result.params.page) > 1,
+  );
+}
+
+interface Props {
+  page: Page<Post>;
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout
+  title={`文章 · 第 ${page.currentPage} 页`}
+  description="按时间倒序排列的全部文章。"
+>
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title">文章</h1>
+      <p class="page-desc">共 {page.total} 篇，按时间倒序。</p>
+    </header>
+    <div class="post-list">
+      {page.data.map((post) => <PostCard post={post} />)}
+    </div>
+    <Pagination currentPage={page.currentPage} lastPage={page.lastPage} />
+  </main>
+</BaseLayout>

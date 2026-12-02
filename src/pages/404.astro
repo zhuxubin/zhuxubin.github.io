@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes } from '../lib/url';
+---
+
+<BaseLayout title="页面不存在">
+  <main class="not-found">
+    <div class="not-found-code">404</div>
+    <h1>页面不存在</h1>
+    <p>你要找的页面可能被移动或删除了。</p>
+    <a href={routes.home()}>回到首页 →</a>
+  </main>
+</BaseLayout>

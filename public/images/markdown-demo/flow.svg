@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" role="img" aria-label="Markdown 经 Astro 构建为 HTML 并部署到 GitHub Pages">
+  <rect width="720" height="160" rx="12" fill="#f5f5f7"/>
+  <g font-family="-apple-system, 'PingFang SC', sans-serif" text-anchor="middle">
+    <rect x="40" y="50" width="140" height="60" rx="10" fill="#ffffff" stroke="#e5e5e5"/>
+    <text x="110" y="86" font-size="15" fill="#1d1d1f">Markdown</text>
+
+    <rect x="290" y="50" width="140" height="60" rx="10" fill="#ffffff" stroke="#e5e5e5"/>
+    <text x="360" y="86" font-size="15" fill="#1d1d1f">Astro 构建</text>
+
+    <rect x="540" y="50" width="140" height="60" rx="10" fill="#ffffff" stroke="#e5e5e5"/>
+    <text x="610" y="86" font-size="15" fill="#1d1d1f">静态 HTML</text>
+
+    <g stroke="#ff6f00" stroke-width="2" fill="none">
+      <path d="M180 80 H 280"/>
+      <path d="M430 80 H 530"/>
+    </g>
+    <g fill="#ff6f00">
+      <path d="M272 80 l -10 -5 v 10 z"/>
+      <path d="M522 80 l -10 -5 v 10 z"/>
+    </g>
+    <text x="360" y="135" font-size="13" fill="#86868b">GitHub Pages 托管</text>
+  </g>
+</svg>
