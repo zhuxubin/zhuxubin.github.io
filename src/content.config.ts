@@ -13,4 +13,16 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    /** 「关于我」标题下方的一句话定位。 */
+    role: z.string().optional(),
+    /** 联系方式下方的一行状态声明，如「目前开放远程开发机会」。 */
+    availability: z.string().optional(),
+  }),
+});
+
+export const collections = { posts, pages };

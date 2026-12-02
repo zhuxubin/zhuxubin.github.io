@@ -6,6 +6,7 @@ const path = Astro.url.pathname;
 const isHome = path === routes.home();
 const isPosts = path.startsWith(routes.posts());
 const isTags = path.startsWith(routes.tags());
+const isAbout = path.startsWith(routes.about());
 ---
 
 <header class="site-header">
@@ -15,7 +16,7 @@ const isTags = path.startsWith(routes.tags());
       <a class:list={['nav-link', { active: isHome }]} href={routes.home()}>首页</a>
       <a class:list={['nav-link', { active: isPosts }]} href={routes.posts()}>文章</a>
       <a class:list={['nav-link', { active: isTags }]} href={routes.tags()}>标签</a>
-      <a class="nav-link" href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+      <a class:list={['nav-link', { active: isAbout }]} href={routes.about()}>关于我</a>
     </nav>
   </div>
 </header>

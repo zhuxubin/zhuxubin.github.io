@@ -153,23 +153,40 @@ button {
   line-height: 1.6;
   color: var(--color-tertiary);
   max-width: 620px;
-  margin-bottom: 24px;
 }
 
-.hero-links {
+/* ------------------------------------------------------------------
+   关于我
+------------------------------------------------------------------- */
+.about-shell {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: 0 22px 100px;
+}
+
+.about-contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
-.hero-link {
+.about-contact-item {
   font-size: 14px;
-  font-weight: 500;
-  color: var(--color-accent);
+  line-height: 1.5;
+  color: var(--color-tertiary);
+  background: var(--color-surface);
+  border-radius: 999px;
+  padding: 6px 14px;
+  user-select: all;
+  cursor: default;
 }
 
-.hero-link:hover {
-  color: var(--color-accent-hover);
+.about-availability {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-secondary);
+  margin-top: 12px;
 }
 
 /* ------------------------------------------------------------------

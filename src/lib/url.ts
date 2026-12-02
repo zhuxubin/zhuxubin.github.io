@@ -15,5 +15,6 @@ export const routes = {
   post: (slug: string) => url(`/posts/${slug}/`),
   tags: () => url('/tags/'),
   tag: (tag: string) => url(`/tags/${encodeURIComponent(tag)}/`),
+  about: () => url('/about/'),
   rss: () => url('/rss.xml'),
 };

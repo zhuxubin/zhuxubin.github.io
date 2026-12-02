@@ -50,6 +50,12 @@ draft: false
 
 支持 `TIP` / `WARNING` / `SUCCESS` / `NOTE` / `STEP` 五种。
 
+## 站点信息与关于我
+
+- 站名、署名、简介、GitHub 链接：`src/lib/site.ts`。`author` 会出现在页头品牌、首页大标题、页脚版权。
+- 邮箱与微信：填 `site.ts` 里的 `email` / `wechat` 后，页脚出现邮箱链接，「关于我」页的标题下以纯文本显示邮箱与微信号；留空则不显示。
+- 「关于我」正文：`src/content/pages/about.md`，frontmatter 的 `role` 是标题下的一句话定位，`availability` 是联系方式下方的一行状态声明（如「目前开放远程开发机会」），留空则不显示。
+
 ## 部署
 
 1. 在 GitHub 上创建仓库 `web`（不要勾选初始化 README）。
@@ -62,10 +68,11 @@ draft: false
 ```
 src/
 ├── content/posts/     文章
+├── content/pages/     固定页面正文（关于我）
 ├── content.config.ts  frontmatter 字段定义
 ├── components/        卡片、分页、目录、页头页脚
 ├── layouts/           页面骨架
-├── lib/               排序、标签、URL、Markdown 插件
-├── pages/             首页 / 列表 / 详情 / 标签 / 404 / RSS
+├── lib/               排序、标签、URL、Markdown 插件、站点文案
+├── pages/             首页 / 列表 / 详情 / 标签 / 关于我 / 404 / RSS
 └── styles/global.css  全部样式
 ```

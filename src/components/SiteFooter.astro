@@ -1,15 +1,23 @@
 ---
 import { routes } from '../lib/url';
-import { site } from '../lib/site';
+import { contactLinks, site } from '../lib/site';
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>© {site.author} · 用 Astro 构建</span>
     <span>
+      {
+        contactLinks.map((link) => (
+          <>
+            <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
+              {link.label}
+            </a>
+            <span aria-hidden="true"> · </span>
+          </>
+        ))
+      }
       <a href={routes.rss()}>RSS</a>
-      <span aria-hidden="true"> · </span>
-      <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
     </span>
   </div>
 </footer>

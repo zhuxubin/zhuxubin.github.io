@@ -1,0 +1,31 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+
+const entry = await getEntry('pages', 'about');
+if (!entry) throw new Error('缺少 src/content/pages/about.md');
+const { Content } = await render(entry);
+const { title, description, role, availability } = entry.data;
+---
+
+<BaseLayout title={title} description={description}>
+  <main class="container">
+    <article class="about-shell">
+      <header class="page-header">
+        <h1 class="page-title">{title}</h1>
+        <p class="page-desc">
+          {site.author}{role && ` · ${role}`}
+        </p>
+        <p class="about-contact">
+          {site.email && <span class="about-contact-item">邮箱 {site.email}</span>}
+          {site.wechat && <span class="about-contact-item">微信 {site.wechat}</span>}
+        </p>
+        {availability && <p class="about-availability">{availability}</p>}
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>
