@@ -1,6 +1,6 @@
 ---
 import type { Post } from '../lib/posts';
-import { formatDate } from '../lib/posts';
+import { formatDate, toIsoDateTime } from '../lib/posts';
 import { routes } from '../lib/url';
 
 interface Props {
@@ -9,11 +9,12 @@ interface Props {
 
 const { post } = Astro.props;
 const date = formatDate(post.data.date);
+const isoDate = toIsoDateTime(post.data.date);
 ---
 
 <article class="post-card">
   <div class="post-card-meta">
-    <time datetime={date}>{date}</time>
+    <time datetime={isoDate}>{date}</time>
     {
       post.data.tags.map((tag) => (
         <a class="tag" href={routes.tag(tag)}>

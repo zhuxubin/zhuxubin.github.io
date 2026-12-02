@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
-import { formatDate, getPublishedPosts, type Post } from '../../lib/posts';
+import { formatDate, getPublishedPosts, toIsoDateTime, type Post } from '../../lib/posts';
 import { routes } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -20,6 +20,7 @@ interface Props {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const date = formatDate(post.data.date);
+const isoDate = toIsoDateTime(post.data.date);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} type="article">
@@ -29,7 +30,7 @@ const date = formatDate(post.data.date);
       <header class="article-header">
         <h1 class="article-title">{post.data.title}</h1>
         <div class="article-meta">
-          <time datetime={date}>{date}</time>
+          <time datetime={isoDate}>{date}</time>
           {
             post.data.tags.map((tag) => (
               <a class="tag" href={routes.tag(tag)}>
