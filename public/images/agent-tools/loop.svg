@@ -1,0 +1,58 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' role='img' aria-label='Agent 循环：调用模型，若返回工具调用则执行工具并回灌继续，直到模型给出最终回答或达到轮数上限'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+  </defs>
+
+  <rect width='640' height='360' rx='14' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <!-- 用户问题 -->
+    <rect x='30' y='40' width='150' height='56' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='105' y='67' font-size='15' fill='#1d1d1f'>用户问题</text>
+    <text x='105' y='85' font-size='11' fill='#86868b'>一条普通消息</text>
+
+    <line x1='180' y1='68' x2='223' y2='68' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+
+    <!-- 调用模型 -->
+    <rect x='225' y='40' width='170' height='56' rx='10' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='310' y='67' font-size='15' font-weight='600' fill='#1d1d1f'>调用模型</text>
+    <text x='310' y='85' font-size='11' fill='#515154'>每轮都带着 tools 描述</text>
+
+    <line x1='395' y1='68' x2='438' y2='68' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+
+    <!-- 判断 -->
+    <path d='M 505 30 L 585 68 L 505 106 L 425 68 Z' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='505' y='64' font-size='12' fill='#1d1d1f'>要调工具吗</text>
+    <text x='505' y='82' font-size='11' fill='#86868b'>看返回值</text>
+
+    <!-- 否 → 答案 -->
+    <line x1='505' y1='106' x2='505' y2='143' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <text x='545' y='130' font-size='11' fill='#86868b'>否</text>
+    <rect x='430' y='145' width='150' height='56' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='505' y='172' font-size='15' fill='#1d1d1f'>输出答案</text>
+    <text x='505' y='190' font-size='11' fill='#86868b'>循环结束</text>
+
+    <!-- 是 → 执行工具 -->
+    <path d='M 425 82 V 108 H 310 V 138' fill='none' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <text x='368' y='103' font-size='11' fill='#86868b'>是</text>
+    <rect x='225' y='140' width='170' height='64' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='310' y='166' font-size='15' fill='#1d1d1f'>执行工具</text>
+    <text x='310' y='184' font-size='11' fill='#86868b'>参数来自 tool_calls</text>
+
+    <!-- 回灌 -->
+    <path d='M 225 172 H 196 V 84 H 218' fill='none' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <text x='126' y='150' font-size='11' fill='#86868b'>结果变成</text>
+    <text x='126' y='166' font-size='11' fill='#86868b'>一条新消息</text>
+
+    <!-- 上限说明 -->
+    <rect x='30' y='228' width='580' height='52' rx='10' fill='#ffffff' stroke='#e5e5e5' stroke-dasharray='5 4'/>
+    <text x='320' y='250' font-size='12' fill='#515154'>每一圈都计数：超过上限仍未收敛，就中止并把当前状态返回</text>
+    <text x='320' y='269' font-size='11' fill='#86868b'>没有这个出口，模型一旦反复调工具，你的程序会一直循环下去</text>
+
+    <!-- 一句话总结 -->
+    <text x='320' y='312' font-size='12' fill='#86868b'>Agent 没有魔法：就是一个带出口的 while 循环</text>
+    <text x='320' y='334' font-size='11' fill='#a1a1a6'>框架替你把判断、分发、拼消息、记轮数都包好了而已</text>
+  </g>
+</svg>

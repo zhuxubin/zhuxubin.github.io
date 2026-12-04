@@ -1,0 +1,60 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='430' viewBox='0 0 640 430' role='img' aria-label='一次工具调用的时序：代码把工具描述发给模型，模型只返回工具名和参数，代码自己执行函数，再把结果追加成消息发回模型'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+    <marker id='arrow-back' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#1d1d1f'/>
+    </marker>
+  </defs>
+
+  <rect width='640' height='430' rx='14' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <!-- 三条泳道 -->
+    <rect x='30' y='26' width='140' height='44' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='100' y='54' font-size='15' fill='#1d1d1f'>你的代码</text>
+
+    <rect x='250' y='26' width='140' height='44' rx='10' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='320' y='54' font-size='15' font-weight='600' fill='#1d1d1f'>模型</text>
+
+    <rect x='470' y='26' width='140' height='44' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='540' y='54' font-size='15' fill='#1d1d1f'>工具函数</text>
+
+    <!-- 生命线 -->
+    <line x1='100' y1='70' x2='100' y2='400' stroke='#d2d2d7' stroke-width='1' stroke-dasharray='4 4'/>
+    <line x1='320' y1='70' x2='320' y2='400' stroke='#d2d2d7' stroke-width='1' stroke-dasharray='4 4'/>
+    <line x1='540' y1='70' x2='540' y2='400' stroke='#d2d2d7' stroke-width='1' stroke-dasharray='4 4'/>
+
+    <!-- ① 请求 -->
+    <text x='210' y='96' font-size='12' fill='#515154'>① 请求：tools 描述 + 用户问题</text>
+    <line x1='105' y1='104' x2='313' y2='104' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+
+    <!-- ② 回复 tool_calls -->
+    <text x='210' y='134' font-size='12' fill='#515154'>② 回复：只有工具名和参数</text>
+    <line x1='315' y1='142' x2='107' y2='142' stroke='#1d1d1f' stroke-width='2' marker-end='url(#arrow-back)'/>
+
+    <rect x='112' y='150' width='196' height='30' rx='6' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='210' y='170' font-size='10' fill='#86868b' font-family='ui-monospace, SFMono-Regular, Menlo, monospace'>tool_calls: [name, args, id]</text>
+
+    <!-- ③ 执行 -->
+    <text x='325' y='204' font-size='12' fill='#515154'>③ 你的代码去执行</text>
+    <line x1='105' y1='212' x2='533' y2='212' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+
+    <!-- ④ 返回结果 -->
+    <text x='325' y='242' font-size='12' fill='#515154'>④ 函数返回值</text>
+    <line x1='535' y1='250' x2='107' y2='250' stroke='#1d1d1f' stroke-width='2' marker-end='url(#arrow-back)'/>
+
+    <!-- ⑤ 第二次请求 -->
+    <text x='210' y='284' font-size='12' fill='#515154'>⑤ 追加 tool 消息，再请求一次</text>
+    <line x1='105' y1='292' x2='313' y2='292' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+
+    <!-- ⑥ 最终答案 -->
+    <text x='210' y='322' font-size='12' fill='#515154'>⑥ 回复最终文字</text>
+    <line x1='315' y1='330' x2='107' y2='330' stroke='#1d1d1f' stroke-width='2' marker-end='url(#arrow-back)'/>
+
+    <!-- 结论条 -->
+    <rect x='30' y='358' width='580' height='44' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='320' y='385' font-size='12' fill='#515154'>模型从头到尾没有执行任何代码：它只说了「调用谁、传什么」，执行发生在你这边</text>
+  </g>
+</svg>
