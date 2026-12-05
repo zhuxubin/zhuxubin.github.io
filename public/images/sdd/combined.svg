@@ -1,0 +1,45 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320' role='img' aria-label='组合用法：上层是 OpenSpec 的规格层，维护主规格与增量提案；下层是 Superpowers 的执行层，负责计划、TDD 与子代理；两者以任务清单为接缝'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+    <marker id='arrow-d' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#86868b'/>
+    </marker>
+  </defs>
+
+  <rect width='640' height='320' rx='14' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+
+    <!-- 规格层 -->
+    <rect x='40' y='36' width='560' height='96' rx='12' fill='#ffffff' stroke='#d2d2d7'/>
+    <text x='320' y='62' font-size='13' fill='#1d1d1f' font-weight='600'>规格层 · OpenSpec</text>
+    <g font-size='12' fill='#6e6e73'>
+      <text x='180' y='90'>specs/ 主规格</text>
+      <text x='320' y='90'>changes/ 待决增量</text>
+      <text x='470' y='90'>archive/ 历史</text>
+    </g>
+    <text x='320' y='116' font-size='11' fill='#86868b'>回答：系统应该是什么样</text>
+
+    <!-- 接缝 -->
+    <line x1='120' y1='132' x2='120' y2='152' stroke='#86868b' stroke-width='1.2' stroke-dasharray='4 3' marker-end='url(#arrow-d)'/>
+    <line x1='520' y1='152' x2='520' y2='132' stroke='#86868b' stroke-width='1.2' stroke-dasharray='4 3' marker-end='url(#arrow-d)'/>
+
+    <rect x='230' y='140' width='180' height='34' rx='17' fill='#f5f5f7' stroke='#ff6f00'/>
+    <text x='320' y='162' font-size='12' fill='#ff6f00' font-weight='600'>tasks.md：验收粒度</text>
+
+    <!-- 执行层 -->
+    <rect x='40' y='192' width='560' height='96' rx='12' fill='#ffffff' stroke='#d2d2d7'/>
+    <text x='320' y='218' font-size='13' fill='#1d1d1f' font-weight='600'>执行层 · Superpowers</text>
+    <g font-size='12' fill='#6e6e73'>
+      <text x='170' y='246'>brainstorm</text>
+      <text x='320' y='246'>plan：执行粒度</text>
+      <text x='470' y='246'>TDD / 子代理</text>
+    </g>
+    <text x='320' y='272' font-size='11' fill='#86868b'>回答：这一次怎么一步步做对</text>
+
+    <text x='320' y='310' font-size='11' fill='#86868b'>换掉任何一层，另一层都还能工作</text>
+
+  </g>
+</svg>

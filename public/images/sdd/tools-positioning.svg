@@ -1,0 +1,57 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='400' viewBox='0 0 820 400' role='img' aria-label='SDD 工具定位象限图：横轴制品流程重量从轻到重，纵轴执行纪律约束强度从低到高；Superpowers 位于左上高纪律轻制品，OpenSpec 居中，Spec Kit 位于右下重制品，Kiro 位于左下'>
+  <defs>
+    <marker id='ax' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#86868b'/></marker>
+  </defs>
+  <rect width='820' height='400' rx='14' fill='#f5f5f7'/>
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+
+    <!-- 象限背景 -->
+    <rect x='70' y='40' width='320' height='250' fill='#eaf3ff' opacity='0.35'/>
+    <rect x='390' y='40' width='360' height='250' fill='#fff3e0' opacity='0.35'/>
+    <rect x='70' y='290' width='320' height='90' fill='#ffffff' opacity='0.4'/>
+    <rect x='390' y='290' width='360' height='90' fill='#ffffff' opacity='0.4'/>
+
+    <!-- 坐标轴 -->
+    <line x1='70' y1='290' x2='780' y2='290' stroke='#86868b' stroke-width='1.5' marker-end='url(#ax)'/>
+    <line x1='390' y1='360' x2='390' y2='30' stroke='#86868b' stroke-width='1.5' marker-end='url(#ax)'/>
+
+    <!-- 轴标签 -->
+    <text x='780' y='312' font-size='12' font-weight='600' fill='#515154' text-anchor='end'>制品 / 流程重量 →</text>
+    <text x='60' y='36' font-size='12' font-weight='600' fill='#515154' text-anchor='end'>↑ 执行纪律 / 约束强度</text>
+    <text x='390' y='378' font-size='10' fill='#86868b' text-anchor='middle'>轻 ←  → 重</text>
+
+    <!-- 象限文字 -->
+    <text x='230' y='60' font-size='11' fill='#0a84ff' text-anchor='middle' font-weight='600'>高纪律 · 轻制品</text>
+    <text x='570' y='60' font-size='11' fill='#ff6f00' text-anchor='middle' font-weight='600'>高纪律 · 重制品</text>
+
+    <!-- Superpowers 气泡 (左上) -->
+    <circle cx='210' cy='130' r='58' fill='#0a84ff' opacity='0.12'/>
+    <circle cx='210' cy='130' r='58' fill='none' stroke='#0a84ff' stroke-width='2'/>
+    <text x='210' y='124' font-size='14' font-weight='700' fill='#0a84ff' text-anchor='middle'>Superpowers</text>
+    <text x='210' y='142' font-size='10' fill='#515154' text-anchor='middle'>332.9k★ · 技能纪律</text>
+    <text x='210' y='156' font-size='9' fill='#86868b' text-anchor='middle'>强制 TDD + 子代理评审</text>
+
+    <!-- OpenSpec 气泡 (中) -->
+    <circle cx='410' cy='175' r='56' fill='#ff6f00' opacity='0.12'/>
+    <circle cx='410' cy='175' r='56' fill='none' stroke='#ff6f00' stroke-width='2'/>
+    <text x='410' y='170' font-size='14' font-weight='700' fill='#ff6f00' text-anchor='middle'>OpenSpec</text>
+    <text x='410' y='188' font-size='10' fill='#515154' text-anchor='middle'>76.4k★ · 规约框架</text>
+    <text x='410' y='202' font-size='9' fill='#86868b' text-anchor='middle'>spec 制品 + 变更状态机</text>
+
+    <!-- Spec Kit 气泡 (右下) -->
+    <circle cx='620' cy='235' r='54' fill='#34c759' opacity='0.12'/>
+    <circle cx='620' cy='235' r='54' fill='none' stroke='#34c759' stroke-width='2'/>
+    <text x='620' y='230' font-size='14' font-weight='700' fill='#34c759' text-anchor='middle'>Spec Kit</text>
+    <text x='620' y='248' font-size='10' fill='#515154' text-anchor='middle'>153.8k★ · GitHub 官方</text>
+    <text x='620' y='262' font-size='9' fill='#86868b' text-anchor='middle'>模板化 · 偏治理</text>
+
+    <!-- Kiro 气泡 (左下) -->
+    <circle cx='250' cy='330' r='48' fill='#af52de' opacity='0.12'/>
+    <circle cx='250' cy='330' r='48' fill='none' stroke='#af52de' stroke-width='2'/>
+    <text x='250' y='326' font-size='13' font-weight='700' fill='#af52de' text-anchor='middle'>AWS Kiro</text>
+    <text x='250' y='344' font-size='9' fill='#515154' text-anchor='middle'>agentic IDE · EARS</text>
+    <text x='250' y='357' font-size='9' fill='#86868b' text-anchor='middle'>内置工具链</text>
+
+    <text x='410' y='392' font-size='11' fill='#86868b' text-anchor='middle'>位置为相对定位示意，star 数为 2026-12-05 GitHub 实时数据</text>
+  </g>
+</svg>

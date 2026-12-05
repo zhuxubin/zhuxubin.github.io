@@ -1,0 +1,76 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400' role='img' aria-label='两条路径对照：左侧没有规格，每次都从一句话需求直接改代码，版本越改越难说清；右侧先写规格与验收场景，再拆任务实现，最后把结果回写进规格'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#86868b'/>
+    </marker>
+    <marker id='arrow-o' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+  </defs>
+
+  <rect width='640' height='400' rx='14' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+
+    <text x='160' y='38' font-size='13' fill='#86868b' font-weight='600'>没有规格</text>
+    <text x='480' y='38' font-size='13' fill='#ff6f00' font-weight='600'>有规格</text>
+
+    <!-- 左列 -->
+    <g font-size='12' fill='#1d1d1f'>
+      <rect x='45' y='56' width='230' height='40' rx='8' fill='#ffffff' stroke='#d2d2d7'/>
+      <text x='160' y='81'>一句话需求</text>
+
+      <rect x='45' y='118' width='230' height='40' rx='8' fill='#ffffff' stroke='#d2d2d7'/>
+      <text x='160' y='143'>Agent 直接改代码</text>
+
+      <rect x='45' y='180' width='230' height='40' rx='8' fill='#ffffff' stroke='#d2d2d7'/>
+      <text x='160' y='205'>能跑，看起来对</text>
+
+      <rect x='45' y='242' width='230' height='40' rx='8' fill='#ffffff' stroke='#d2d2d7'/>
+      <text x='160' y='267'>又一句话，再改一版</text>
+
+      <rect x='45' y='304' width='230' height='44' rx='8' fill='#ffffff' stroke='#86868b' stroke-dasharray='5 4'/>
+      <text x='160' y='324'>第五版：</text>
+      <text x='160' y='340' fill='#6e6e73'>没人说得清触发条件</text>
+    </g>
+
+    <g stroke='#86868b' stroke-width='1.4' marker-end='url(#arrow)'>
+      <line x1='160' y1='96' x2='160' y2='112'/>
+      <line x1='160' y1='158' x2='160' y2='174'/>
+      <line x1='160' y1='220' x2='160' y2='236'/>
+      <line x1='160' y1='282' x2='160' y2='298'/>
+    </g>
+
+    <!-- 右列 -->
+    <g font-size='12' fill='#1d1d1f'>
+      <rect x='365' y='56' width='230' height='40' rx='8' fill='#ffffff' stroke='#ff6f00'/>
+      <text x='480' y='81'>需求，先问清楚边界</text>
+
+      <rect x='365' y='118' width='230' height='40' rx='8' fill='#ffffff' stroke='#ff6f00'/>
+      <text x='480' y='143'>规格：SHALL + 验收场景</text>
+
+      <rect x='365' y='180' width='230' height='40' rx='8' fill='#ffffff' stroke='#ff6f00'/>
+      <text x='480' y='205'>任务：可勾选、可验证</text>
+
+      <rect x='365' y='242' width='230' height='40' rx='8' fill='#ffffff' stroke='#ff6f00'/>
+      <text x='480' y='267'>代码：只按任务清单做</text>
+
+      <rect x='365' y='304' width='230' height='44' rx='8' fill='#ff6f00'/>
+      <text x='480' y='324' font-size='12' fill='#ffffff' font-weight='600'>归档：增量合并进主规格</text>
+      <text x='480' y='340' font-size='11' fill='#ffffff'>下一次改动从这里开始</text>
+    </g>
+
+    <g stroke='#ff6f00' stroke-width='1.4' marker-end='url(#arrow-o)'>
+      <line x1='480' y1='96' x2='480' y2='112'/>
+      <line x1='480' y1='158' x2='480' y2='174'/>
+      <line x1='480' y1='220' x2='480' y2='236'/>
+      <line x1='480' y1='282' x2='480' y2='298'/>
+    </g>
+
+    <!-- 回路 -->
+    <path d='M 595 326 C 620 326 620 76 595 76' fill='none' stroke='#ff6f00' stroke-width='1.2' stroke-dasharray='4 3' marker-end='url(#arrow-o)'/>
+    <text x='160' y='384' font-size='12' fill='#6e6e73'>每次改动都收敛不了</text>
+    <text x='480' y='384' font-size='12' fill='#6e6e73'>每次改动都收敛回同一份真相</text>
+
+  </g>
+</svg>

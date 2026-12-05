@@ -1,0 +1,77 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='880' height='290' viewBox='0 0 880 290' role='img' aria-label='Prompt 驱动与 SDD 的对比：前者一次性生成，后者多步精化'>
+  <defs>
+    <marker id='aRed' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#ff453a'/></marker>
+    <marker id='aOrg' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/></marker>
+    <marker id='aGray' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#86868b'/></marker>
+  </defs>
+  <rect width='880' height='290' rx='14' fill='#f5f5f7'/>
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+
+    <!-- 左：Prompt 驱动 -->
+    <rect x='20' y='16' width='410' height='258' rx='12' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='225' y='42' font-size='14' font-weight='700' fill='#ff453a'>Prompt 驱动</text>
+    <text x='225' y='60' font-size='11' fill='#86868b'>one-shot · 一次性生成</text>
+
+    <rect x='60' y='92' width='120' height='56' rx='9' fill='#fff5f5' stroke='#ff453a'/>
+    <text x='120' y='116' font-size='13' font-weight='600' fill='#1d1d1f'>需求 Prompt</text>
+    <text x='120' y='134' font-size='10' fill='#515154'>「帮我写个 XX」</text>
+
+    <line x1='180' y1='120' x2='268' y2='120' stroke='#ff453a' stroke-width='2.5' marker-end='url(#aRed)'/>
+    <text x='224' y='111' font-size='10' fill='#86868b'>直接生成</text>
+
+    <rect x='270' y='92' width='120' height='56' rx='9' fill='#fff5f5' stroke='#ff453a'/>
+    <text x='330' y='116' font-size='13' font-weight='600' fill='#1d1d1f'>代码</text>
+    <text x='330' y='134' font-size='10' fill='#515154'>一大坨，难审</text>
+
+    <rect x='70' y='180' width='310' height='74' rx='9' fill='#fff5f5' stroke='#ffb3ae'/>
+    <text x='225' y='202' font-size='12' font-weight='600' fill='#ff453a'>痛点</text>
+    <text x='225' y='222' font-size='11' fill='#515154'>没有中间制品，改需求=重写</text>
+    <text x='225' y='240' font-size='11' fill='#515154'>实现和「当初要什么」对不齐</text>
+
+    <!-- 分隔线 -->
+    <line x1='440' y1='20' x2='440' y2='270' stroke='#d2d2d7' stroke-dasharray='4 4'/>
+
+    <!-- 右：SDD -->
+    <rect x='450' y='16' width='410' height='258' rx='12' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='655' y='42' font-size='14' font-weight='700' fill='#ff6f00'>规约驱动 SDD</text>
+    <text x='655' y='60' font-size='11' fill='#86868b'>multi-step · 多步精化</text>
+
+    <!-- 上排 Spec -> Plan -> Tasks -->
+    <rect x='470' y='84' width='92' height='44' rx='8' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='516' y='104' font-size='12' font-weight='600' fill='#1d1d1f'>Spec</text>
+    <text x='516' y='120' font-size='9' fill='#86868b'>做什么</text>
+
+    <rect x='578' y='84' width='92' height='44' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='624' y='104' font-size='12' font-weight='600' fill='#1d1d1f'>Plan</text>
+    <text x='624' y='120' font-size='9' fill='#86868b'>怎么做</text>
+
+    <rect x='686' y='84' width='92' height='44' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='732' y='104' font-size='12' font-weight='600' fill='#1d1d1f'>Tasks</text>
+    <text x='732' y='120' font-size='9' fill='#86868b'>步骤</text>
+
+    <line x1='562' y1='106' x2='576' y2='106' stroke='#ff6f00' stroke-width='2' marker-end='url(#aOrg)'/>
+    <line x1='670' y1='106' x2='684' y2='106' stroke='#ff6f00' stroke-width='2' marker-end='url(#aOrg)'/>
+
+    <!-- 下排 Code -> Verify 回环 -->
+    <rect x='578' y='144' width='92' height='44' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='624' y='164' font-size='12' font-weight='600' fill='#1d1d1f'>Code</text>
+    <text x='624' y='180' font-size='9' fill='#86868b'>表达</text>
+
+    <rect x='686' y='144' width='92' height='44' rx='8' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='732' y='164' font-size='12' font-weight='600' fill='#1d1d1f'>Verify</text>
+    <text x='732' y='180' font-size='9' fill='#86868b'>验收</text>
+
+    <line x1='732' y1='128' x2='732' y2='142' stroke='#ff6f00' stroke-width='2' marker-end='url(#aOrg)'/>
+    <line x1='670' y1='166' x2='684' y2='166' stroke='#ff6f00' stroke-width='2' marker-end='url(#aOrg)'/>
+    <!-- Tasks 下来到 Code -->
+    <line x1='624' y1='128' x2='624' y2='142' stroke='#ff6f00' stroke-width='2' marker-end='url(#aOrg)'/>
+
+    <!-- Verify 回归 Spec -->
+    <path d='M 778 150 C 820 150, 820 90, 516 90' fill='none' stroke='#86868b' stroke-width='1.6' stroke-dasharray='5 4' marker-end='url(#aGray)'/>
+    <text x='700' y='80' font-size='10' fill='#86868b'>变更走 delta · 再生成</text>
+
+    <rect x='490' y='206' width='330' height='48' rx='9' fill='#fff3e0' stroke='#ffcc80'/>
+    <text x='655' y='226' font-size='12' font-weight='600' fill='#ff6f00'>收益</text>
+    <text x='655' y='244' font-size='11' fill='#515154'>每步可审可回滚，需求变更是「改规约再生成」</text>
+  </g>
+</svg>

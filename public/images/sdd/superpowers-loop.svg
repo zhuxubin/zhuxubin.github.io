@@ -1,0 +1,72 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='880' height='330' viewBox='0 0 880 330' role='img' aria-label='Superpowers 七步工作流：brainstorming 到 worktrees 到 writing-plans 到 subagent-driven-development 到 TDD 到 code-review 到 finish-branch，技能自动触发，强制工作流'>
+  <defs>
+    <marker id='aBlue' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#0a84ff'/></marker>
+  </defs>
+  <rect width='880' height='330' rx='14' fill='#f5f5f7'/>
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+
+    <text x='440' y='34' font-size='13' font-weight='700' fill='#1d1d1f'>Superpowers：技能自动触发的强制工作流</text>
+    <text x='440' y='52' font-size='10' fill='#86868b'>不是建议，是纪律（Mandatory workflows, not suggestions）</text>
+
+    <!-- 上排 4 张：左→右 -->
+    <!-- 1 brainstorming -->
+    <rect x='30' y='74' width='180' height='58' rx='10' fill='#eaf3ff' stroke='#0a84ff'/>
+    <text x='120' y='96' font-size='13' font-weight='700' fill='#1d1d1f'>1 · brainstorming</text>
+    <text x='120' y='114' font-size='10' fill='#515154'>写代码前先问清「要什么、为什么」</text>
+    <text x='120' y='128' font-size='9' fill='#86868b'>回放理解，分块确认</text>
+
+    <!-- 2 worktrees -->
+    <rect x='226' y='74' width='180' height='58' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='316' y='96' font-size='13' font-weight='600' fill='#1d1d1f'>2 · using-git-worktrees</text>
+    <text x='316' y='114' font-size='10' fill='#515154'>设计批准后建隔离工作区</text>
+    <text x='316' y='128' font-size='9' fill='#86868b'>跑通干净测试基线</text>
+
+    <!-- 3 writing-plans -->
+    <rect x='422' y='74' width='180' height='58' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='512' y='96' font-size='13' font-weight='600' fill='#1d1d1f'>3 · writing-plans</text>
+    <text x='512' y='114' font-size='10' fill='#515154'>拆成 2–5 分钟的小任务</text>
+    <text x='512' y='128' font-size='9' fill='#86868b'>含精确文件路径与验证步骤</text>
+
+    <!-- 4 subagent-driven-dev -->
+    <rect x='618' y='74' width='222' height='58' rx='10' fill='#eaf3ff' stroke='#0a84ff'/>
+    <text x='729' y='96' font-size='13' font-weight='700' fill='#1d1d1f'>4 · subagent-driven-dev</text>
+    <text x='729' y='114' font-size='10' fill='#515154'>每任务派一个新子代理执行</text>
+    <text x='729' y='128' font-size='9' fill='#0a84ff' font-weight='600'>两阶段评审：规约合规 → 代码质量</text>
+
+    <!-- 上排箭头 -->
+    <line x1='210' y1='103' x2='224' y2='103' stroke='#0a84ff' stroke-width='2' marker-end='url(#aBlue)'/>
+    <line x1='406' y1='103' x2='420' y2='103' stroke='#0a84ff' stroke-width='2' marker-end='url(#aBlue)'/>
+    <line x1='602' y1='103' x2='616' y2='103' stroke='#0a84ff' stroke-width='2' marker-end='url(#aBlue)'/>
+
+    <!-- 4 向下到 5 -->
+    <path d='M 729 132 L 729 150 L 430 150 L 430 166' fill='none' stroke='#0a84ff' stroke-width='2' marker-end='url(#aBlue)'/>
+
+    <!-- 下排 3 张：右→左 (5 TDD, 6 review, 7 finish) -->
+    <!-- 5 TDD -->
+    <rect x='340' y='168' width='180' height='62' rx='10' fill='#eaf3ff' stroke='#0a84ff'/>
+    <text x='430' y='190' font-size='13' font-weight='700' fill='#1d1d1f'>5 · test-driven-dev</text>
+    <text x='430' y='208' font-size='10' fill='#515154'>先写失败测试，再写最小实现</text>
+    <text x='430' y='224' font-size='9' fill='#0a84ff' font-weight='600'>RED → GREEN → REFACTOR</text>
+
+    <!-- 6 review -->
+    <rect x='144' y='168' width='180' height='62' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='234' y='190' font-size='13' font-weight='600' fill='#1d1d1f'>6 · requesting-code-review</text>
+    <text x='234' y='208' font-size='10' fill='#515154'>任务间对照计划评审</text>
+    <text x='234' y='224' font-size='9' fill='#86868b'>严重问题阻塞推进</text>
+
+    <!-- 7 finish -->
+    <rect x='30' y='168' width='104' height='62' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='82' y='190' font-size='12' font-weight='600' fill='#1d1d1f'>7 · finish</text>
+    <text x='82' y='208' font-size='10' fill='#515154'>验证测试</text>
+    <text x='82' y='224' font-size='9' fill='#86868b'>合并 / PR / 丢弃</text>
+
+    <!-- 下排箭头：TDD -> review -> finish (right to left) -->
+    <line x1='340' y1='199' x2='326' y2='199' stroke='#0a84ff' stroke-width='2' marker-end='url(#aBlue)'/>
+    <line x1='144' y1='199' x2='134' y2='199' stroke='#0a84ff' stroke-width='2' marker-end='url(#aBlue)'/>
+
+    <!-- 底部技能库提示 -->
+    <rect x='120' y='258' width='640' height='52' rx='10' fill='#ffffff' stroke='#0a84ff' stroke-dasharray='5 4'/>
+    <text x='440' y='280' font-size='12' font-weight='600' fill='#0a84ff'>技能库（自动触发）</text>
+    <text x='440' y='300' font-size='10' fill='#515154'>调试：systematic-debugging · verification-before-completion · diagnosing-superpowers</text>
+  </g>
+</svg>

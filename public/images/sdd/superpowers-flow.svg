@@ -1,0 +1,41 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='240' viewBox='0 0 640 240' role='img' aria-label='Superpowers 的流程链：先头脑风暴把边界问清楚，再写计划拆到文件和验证命令，然后由子代理按 TDD 逐条执行，最后做代码评审'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+  </defs>
+
+  <rect width='640' height='240' rx='14' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+
+    <rect x='24' y='58' width='128' height='92' rx='10' fill='#ffffff' stroke='#ff6f00'/>
+    <text x='88' y='88' font-size='13' fill='#1d1d1f' font-weight='600'>/brainstorm</text>
+    <text x='88' y='110' font-size='11' fill='#6e6e73'>反问边界</text>
+    <text x='88' y='128' font-size='11' fill='#6e6e73'>不写代码</text>
+
+    <rect x='176' y='58' width='128' height='92' rx='10' fill='#ffffff' stroke='#ff6f00'/>
+    <text x='240' y='88' font-size='13' fill='#1d1d1f' font-weight='600'>/write-plan</text>
+    <text x='240' y='110' font-size='11' fill='#6e6e73'>拆到文件级</text>
+    <text x='240' y='128' font-size='11' fill='#6e6e73'>每个任务带验证</text>
+
+    <rect x='328' y='58' width='152' height='92' rx='10' fill='#ff6f00'/>
+    <text x='404' y='88' font-size='13' fill='#ffffff' font-weight='600'>/execute-plan</text>
+    <text x='404' y='110' font-size='11' fill='#ffffff'>子代理逐条执行</text>
+    <text x='404' y='128' font-size='11' fill='#ffffff'>先红后绿，不许跳</text>
+
+    <rect x='504' y='58' width='112' height='92' rx='10' fill='#ffffff' stroke='#ff6f00'/>
+    <text x='560' y='88' font-size='13' fill='#1d1d1f' font-weight='600'>review</text>
+    <text x='560' y='110' font-size='11' fill='#6e6e73'>按计划核对</text>
+    <text x='560' y='128' font-size='11' fill='#6e6e73'>验证步骤跑过</text>
+
+    <g stroke='#ff6f00' stroke-width='1.6' marker-end='url(#arrow)'>
+      <line x1='154' y1='104' x2='170' y2='104'/>
+      <line x1='306' y1='104' x2='322' y2='104'/>
+      <line x1='482' y1='104' x2='498' y2='104'/>
+    </g>
+
+    <text x='320' y='196' font-size='12' fill='#6e6e73'>流程活在会话与计划文档里，不产出长期维护的规格目录</text>
+
+  </g>
+</svg>
