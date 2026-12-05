@@ -140,6 +140,11 @@ button {
   margin-bottom: 48px;
 }
 
+.home-main,
+.list-main {
+  padding-bottom: 20px;
+}
+
 .hero-name {
   font-size: 40px;
   font-weight: 700;
@@ -331,7 +336,7 @@ a.tag:hover {
   align-items: center;
   justify-content: center;
   gap: 20px;
-  padding: 48px 0 96px;
+  padding-top: 48px;
 }
 
 .page-link {

@@ -23,7 +23,7 @@ const { page } = Astro.props;
   title={`文章 · 第 ${page.currentPage} 页`}
   description="按时间倒序排列的全部文章。"
 >
-  <main class="container">
+  <main class="container list-main">
     <header class="page-header">
       <h1 class="page-title">文章</h1>
       <p class="page-desc">共 {page.total} 篇，按时间倒序。</p>

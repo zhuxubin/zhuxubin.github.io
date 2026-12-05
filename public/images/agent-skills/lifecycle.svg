@@ -1,0 +1,61 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='880' height='340' viewBox='0 0 880 340' role='img' aria-label='一次技能调用的五个阶段：启动时扫描目录只带描述，用户提问后匹配描述，命中才读整篇 SKILL.md，执行中按需读参考或跑脚本，没命中则什么都不加载'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+    <marker id='arrowGray' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#86868b'/>
+    </marker>
+  </defs>
+
+  <rect width='880' height='340' rx='16' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <!-- 五个阶段 -->
+    <rect x='24' y='80' width='152' height='100' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='100' y='112' font-size='12' fill='#86868b'>① 启动</text>
+    <text x='100' y='136' font-size='13' font-weight='600' fill='#1d1d1f'>扫描技能目录</text>
+    <text x='100' y='156' font-size='10' fill='#86868b'>只有描述进上下文</text>
+    <text x='100' y='172' font-size='10' fill='#a1a1a6'>正文先不读</text>
+
+    <rect x='194' y='80' width='152' height='100' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='270' y='112' font-size='12' fill='#86868b'>② 提问</text>
+    <text x='270' y='136' font-size='13' font-weight='600' fill='#1d1d1f'>写一篇新文章</text>
+    <text x='270' y='156' font-size='10' fill='#86868b'>和平时说话一样</text>
+    <text x='270' y='172' font-size='10' fill='#a1a1a6'>不用点名技能</text>
+
+    <rect x='364' y='80' width='152' height='100' rx='10' fill='#fff3e0' stroke='#ff6f00' stroke-width='2'/>
+    <text x='440' y='112' font-size='12' fill='#515154'>③ 匹配</text>
+    <text x='440' y='136' font-size='13' font-weight='700' fill='#1d1d1f'>描述对得上吗</text>
+    <text x='440' y='156' font-size='10' fill='#515154'>对得上，才往下走</text>
+    <text x='440' y='172' font-size='10' fill='#86868b'>这一步是判断，不是执行</text>
+
+    <rect x='534' y='80' width='152' height='100' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='610' y='112' font-size='12' fill='#86868b'>④ 展开</text>
+    <text x='610' y='136' font-size='13' font-weight='600' fill='#1d1d1f'>读整篇 SKILL.md</text>
+    <text x='610' y='156' font-size='10' fill='#86868b'>步骤、规矩、边界</text>
+    <text x='610' y='172' font-size='10' fill='#a1a1a6'>这时才付代价</text>
+
+    <rect x='704' y='80' width='152' height='100' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='780' y='112' font-size='12' fill='#86868b'>⑤ 按需</text>
+    <text x='780' y='136' font-size='13' font-weight='600' fill='#1d1d1f'>参考与脚本</text>
+    <text x='780' y='156' font-size='10' fill='#86868b'>读 references/</text>
+    <text x='780' y='172' font-size='10' fill='#86868b'>或跑 scripts/</text>
+
+    <!-- 箭头 -->
+    <line x1='176' y1='130' x2='190' y2='130' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <line x1='346' y1='130' x2='360' y2='130' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <line x1='516' y1='130' x2='530' y2='130' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <line x1='686' y1='130' x2='700' y2='130' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+
+    <!-- 没命中的分支 -->
+    <line x1='440' y1='180' x2='440' y2='214' stroke='#86868b' stroke-width='1.5' stroke-dasharray='4 3' marker-end='url(#arrowGray)'/>
+    <text x='452' y='204' font-size='10' fill='#86868b' text-anchor='start'>对不上</text>
+    <rect x='352' y='218' width='176' height='34' rx='8' fill='#f0f0f3' stroke='#e5e5e5'/>
+    <text x='440' y='240' font-size='10' fill='#515154'>不加载，也不占上下文</text>
+
+    <!-- 结论 -->
+    <text x='440' y='292' font-size='12' fill='#86868b'>模型全程只拿到这一步需要的那点东西，其余都留在磁盘上</text>
+    <text x='440' y='316' font-size='11' fill='#a1a1a6'>技能不是「写进提示词」，是「放在那儿，需要时取」</text>
+  </g>
+</svg>

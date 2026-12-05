@@ -11,7 +11,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "new-post": "node scripts/new-post.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
