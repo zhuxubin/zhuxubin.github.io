@@ -1,0 +1,52 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' role='img' aria-label='上下文预算：四十七个工具的定义每轮固定占约一万一千 token，历史消息随轮次从很小涨到四万五千，留给推理的空间被两头挤压'>
+  <defs>
+    <pattern id='hatch' width='8' height='8' patternTransform='rotate(45)' patternUnits='userSpaceOnUse'>
+      <line x1='0' y1='0' x2='0' y2='8' stroke='#d2d2d7' stroke-width='1'/>
+    </pattern>
+  </defs>
+
+  <rect width='640' height='360' rx='14' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+
+    <g font-size='13' fill='#1d1d1f' font-weight='600'>
+      <text x='120' y='96'>第 1 轮</text>
+      <text x='120' y='216'>第 8 轮</text>
+    </g>
+
+    <!-- 第 1 轮 -->
+    <g>
+      <rect x='120' y='110' width='40' height='44' rx='6' fill='#ff6f00'/>
+      <rect x='162' y='110' width='7' height='44' rx='3' fill='#a1a1a6'/>
+      <rect x='171' y='110' width='409' height='44' rx='6' fill='url(#hatch)'/>
+      <text x='140' y='137' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='600'>11k</text>
+      <text x='192' y='137' font-size='12' fill='#6e6e73'>整条请求约 13k，剩下 115k 都能用来推理</text>
+    </g>
+
+    <!-- 第 8 轮 -->
+    <g>
+      <rect x='120' y='230' width='40' height='44' rx='6' fill='#ff6f00'/>
+      <rect x='162' y='230' width='162' height='44' rx='6' fill='#a1a1a6'/>
+      <rect x='326' y='230' width='254' height='44' rx='6' fill='url(#hatch)'/>
+      <text x='140' y='257' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='600'>11k</text>
+      <text x='243' y='257' font-size='12' fill='#ffffff' text-anchor='middle' font-weight='600'>45k</text>
+      <text x='346' y='257' font-size='12' fill='#6e6e73'>工具定义一分没少</text>
+    </g>
+
+    <g font-size='11' fill='#86868b'>
+      <text x='120' y='300'>0</text>
+      <text x='580' y='300' text-anchor='end'>128k</text>
+      <line x1='120' y1='288' x2='580' y2='288' stroke='#d2d2d7' stroke-width='1'/>
+    </g>
+
+    <g font-size='12' fill='#1d1d1f'>
+      <rect x='120' y='320' width='12' height='12' rx='3' fill='#ff6f00'/>
+      <text x='140' y='330'>工具定义（固定）</text>
+      <rect x='262' y='320' width='12' height='12' rx='3' fill='#a1a1a6'/>
+      <text x='282' y='330'>对话历史（增长）</text>
+      <rect x='404' y='320' width='12' height='12' rx='3' fill='url(#hatch)'/>
+      <text x='424' y='330'>留给推理</text>
+    </g>
+
+  </g>
+</svg>
