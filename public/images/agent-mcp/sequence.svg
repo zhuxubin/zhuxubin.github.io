@@ -1,0 +1,62 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='470' viewBox='0 0 640 470' role='img' aria-label='一次 MCP 工具调用的时序：启动时握手并列出工具，转换成模型的工具清单；模型发起普通工具调用，宿主翻译成 tools/call，服务器执行后结果回灌给模型'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+    <marker id='arrow-back' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#1d1d1f'/>
+    </marker>
+  </defs>
+
+  <rect width='640' height='470' rx='14' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <!-- 泳道 -->
+    <rect x='30' y='24' width='140' height='42' rx='10' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='100' y='51' font-size='15' font-weight='600' fill='#1d1d1f'>模型</text>
+
+    <rect x='250' y='24' width='140' height='42' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='320' y='51' font-size='15' fill='#1d1d1f'>宿主</text>
+
+    <rect x='470' y='24' width='140' height='42' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='540' y='51' font-size='15' fill='#1d1d1f'>MCP Server</text>
+
+    <line x1='100' y1='66' x2='100' y2='444' stroke='#d2d2d7' stroke-dasharray='4 4'/>
+    <line x1='320' y1='66' x2='320' y2='444' stroke='#d2d2d7' stroke-dasharray='4 4'/>
+    <line x1='540' y1='66' x2='540' y2='444' stroke='#d2d2d7' stroke-dasharray='4 4'/>
+
+    <!-- 启动阶段 -->
+    <rect x='206' y='78' width='428' height='120' rx='8' fill='#ffffff' fill-opacity='0.6' stroke='#e5e5e5' stroke-dasharray='5 4'/>
+    <text x='586' y='94' font-size='10' fill='#a1a1a6'>启动时一次</text>
+
+    <text x='430' y='104' font-size='11' fill='#515154' font-family='ui-monospace, SFMono-Regular, Menlo, monospace'>initialize</text>
+    <line x1='325' y1='112' x2='533' y2='112' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <line x1='535' y1='124' x2='327' y2='124' stroke='#1d1d1f' stroke-width='1.5' marker-end='url(#arrow-back)'/>
+
+    <text x='430' y='150' font-size='11' fill='#515154' font-family='ui-monospace, SFMono-Regular, Menlo, monospace'>tools/list</text>
+    <line x1='325' y1='158' x2='533' y2='158' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <line x1='535' y1='170' x2='327' y2='170' stroke='#1d1d1f' stroke-width='1.5' marker-end='url(#arrow-back)'/>
+    <text x='430' y='188' font-size='10' fill='#86868b'>名字 · 描述 · inputSchema</text>
+
+    <!-- 转换 -->
+    <rect x='222' y='210' width='196' height='34' rx='8' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='320' y='232' font-size='12' fill='#1d1d1f'>转成模型认识的 tools 格式</text>
+
+    <!-- 每轮 -->
+    <text x='210' y='270' font-size='11' fill='#515154'>请求：messages + tools</text>
+    <line x1='315' y1='278' x2='107' y2='278' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+
+    <text x='210' y='304' font-size='11' fill='#515154'>普通的 tool_calls</text>
+    <line x1='105' y1='312' x2='313' y2='312' stroke='#1d1d1f' stroke-width='1.5' marker-end='url(#arrow-back)'/>
+
+    <text x='430' y='338' font-size='11' fill='#515154' font-family='ui-monospace, SFMono-Regular, Menlo, monospace'>tools/call</text>
+    <line x1='325' y1='346' x2='533' y2='346' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <text x='430' y='372' font-size='10' fill='#86868b'>content[] · isError</text>
+    <line x1='535' y1='380' x2='327' y2='380' stroke='#1d1d1f' stroke-width='1.5' marker-end='url(#arrow-back)'/>
+
+    <text x='210' y='404' font-size='11' fill='#515154'>tool 消息回灌，再问一次</text>
+    <line x1='315' y1='412' x2='107' y2='412' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+
+    <text x='320' y='460' font-size='11' fill='#86868b'>左半边就是上一篇的 tool calling；MCP 只出现在右半边</text>
+  </g>
+</svg>

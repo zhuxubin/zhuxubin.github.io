@@ -419,7 +419,7 @@ print(result["messages"][-1].content)
 
 ## 顺带一提：MCP
 
-MCP（Model Context Protocol）标准化的是「工具怎么被发现、怎么被调用」：用 JSON-RPC 把一批工具暴露成一个服务，多个应用共用，不必每个应用各自接一遍。它不替代工具调用——模型看到的仍然是同一份 name/description/schema，MCP 只是把「这些工具从哪来」这件事标准化了。把 MCP 想成 USB 接口：插上去的东西各有各的用处，但插头形状统一了。
+MCP（Model Context Protocol）标准化的是「工具怎么被发现、怎么被调用」：用 JSON-RPC 把一批工具暴露成一个服务，多个应用共用，不必每个应用各自接一遍。它不替代工具调用——模型看到的仍然是同一份 name/description/schema，MCP 只是把「这些工具从哪来」这件事标准化了。把 MCP 想成 USB 接口：插上去的东西各有各的用处，但插头形状统一了。想看协议的实际报文和一个手写客户端，见 [《Agent 是怎么调用 MCP 的》](/posts/agent-mcp/)。
 
 ## 小结
 
