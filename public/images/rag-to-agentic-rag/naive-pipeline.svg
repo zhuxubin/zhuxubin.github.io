@@ -1,0 +1,62 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='400' viewBox='0 0 760 400' role='img' aria-label='Naive RAG 的两段结构：离线把文档切块、嵌入、存入向量库只做一次；在线每次提问都要嵌入、检索 top-k、拼提示词再生成'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+  </defs>
+
+  <rect width='760' height='400' rx='16' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+
+    <!-- 离线 -->
+    <text x='40' y='40' font-size='11' fill='#6e6e73'>离线：建索引，只跑一次</text>
+
+    <g text-anchor='middle' font-size='12'>
+      <rect x='40' y='60' width='140' height='52' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='110' y='91' fill='#515154'>文档</text>
+      <rect x='212' y='60' width='140' height='52' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='282' y='91' fill='#515154'>切块</text>
+      <rect x='384' y='60' width='140' height='52' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='454' y='91' fill='#515154'>嵌入模型</text>
+      <rect x='556' y='60' width='140' height='52' rx='10' fill='#fff3e0' stroke='#ff6f00'/>
+      <text x='626' y='91' font-weight='600' fill='#1d1d1f'>向量库</text>
+    </g>
+    <g stroke='#ff6f00' stroke-width='1.5'>
+      <line x1='184' y1='86' x2='208' y2='86' marker-end='url(#arrow)'/>
+      <line x1='356' y1='86' x2='380' y2='86' marker-end='url(#arrow)'/>
+      <line x1='528' y1='86' x2='552' y2='86' marker-end='url(#arrow)'/>
+    </g>
+    <text x='282' y='140' font-size='10' fill='#86868b' text-anchor='middle'>边界按字符数切，不看语义</text>
+
+    <!-- 索引到检索 -->
+    <path d='M 626 112 V 170 Q 626 182 614 182 H 395 Q 383 182 383 194 V 246' fill='none' stroke='#ff6f00' stroke-width='1.5' stroke-dasharray='5 4' marker-end='url(#arrow)'/>
+    <text x='500' y='176' font-size='10' fill='#86868b' text-anchor='middle'>查索引</text>
+
+    <!-- 在线 -->
+    <text x='40' y='228' font-size='11' fill='#6e6e73'>在线：每次提问都跑一遍</text>
+
+    <g text-anchor='middle' font-size='12'>
+      <rect x='40' y='250' width='118' height='52' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='99' y='281' fill='#515154'>用户问题</text>
+      <rect x='182' y='250' width='118' height='52' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='241' y='281' fill='#515154'>查询嵌入</text>
+      <rect x='324' y='250' width='118' height='52' rx='10' fill='#fff3e0' stroke='#ff6f00'/>
+      <text x='383' y='281' font-weight='600' fill='#1d1d1f'>相似度 top-k</text>
+      <rect x='466' y='250' width='118' height='52' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='525' y='281' fill='#515154'>拼提示词</text>
+      <rect x='608' y='250' width='118' height='52' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='667' y='281' fill='#515154'>模型生成</text>
+    </g>
+    <g stroke='#ff6f00' stroke-width='1.5'>
+      <line x1='162' y1='276' x2='178' y2='276' marker-end='url(#arrow)'/>
+      <line x1='304' y1='276' x2='320' y2='276' marker-end='url(#arrow)'/>
+      <line x1='446' y1='276' x2='462' y2='276' marker-end='url(#arrow)'/>
+      <line x1='588' y1='276' x2='604' y2='276' marker-end='url(#arrow)'/>
+    </g>
+    <text x='383' y='330' font-size='10' fill='#86868b' text-anchor='middle'>k 是常数，没有判断</text>
+
+    <!-- 结论 -->
+    <text x='380' y='374' font-size='12' fill='#6e6e73' text-anchor='middle'>整条直线里，没有任何一步在问：检索对了吗？</text>
+  </g>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='430' viewBox='0 0 760 430' role='img' aria-label='RAG 技术迁移矩阵：按索引、查询、召回、重排、编排五个环节，看 2020 到 2026 年每个环节分别换上了哪些技术'>
+  <rect width='760' height='430' rx='16' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+
+    <!-- 表头 -->
+    <text x='32' y='44' font-size='10.5' fill='#6e6e73'>环节</text>
+    <text x='215' y='44' font-size='10.5' fill='#6e6e73' text-anchor='middle'>2020 · 起点</text>
+    <text x='365' y='44' font-size='10.5' fill='#6e6e73' text-anchor='middle'>2022–23 · 补质量</text>
+    <text x='515' y='44' font-size='10.5' fill='#6e6e73' text-anchor='middle'>2024 · 补结构</text>
+    <text x='665' y='44' font-size='10.5' fill='#6e6e73' text-anchor='middle'>2025–26 · 补控制</text>
+
+    <g stroke='#e8e8ed'>
+      <line x1='32' y1='134' x2='728' y2='134'/>
+      <line x1='32' y1='202' x2='728' y2='202'/>
+      <line x1='32' y1='270' x2='728' y2='270'/>
+      <line x1='32' y1='338' x2='728' y2='338'/>
+    </g>
+
+    <g font-size='12' fill='#515154' text-anchor='start'>
+      <text x='32' y='104'>索引</text>
+      <text x='32' y='172'>查询</text>
+      <text x='32' y='240'>召回</text>
+      <text x='32' y='308'>重排</text>
+      <text x='32' y='376'>编排</text>
+    </g>
+
+    <!-- 第一行：索引 -->
+    <g text-anchor='middle' font-size='10.5' fill='#515154'>
+      <rect x='142' y='76' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='215' y='104'>稠密向量索引</text>
+
+      <rect x='292' y='76' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='365' y='104'>父子块 · 混合索引</text>
+
+      <rect x='442' y='76' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='515' y='98'>Contextual Retrieval</text>
+      <text x='515' y='114'>RAPTOR · GraphRAG</text>
+
+      <rect x='592' y='76' width='146' height='48' rx='8' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.45'/>
+      <text x='665' y='104' fill='#1d1d1f'>按需建索引</text>
+    </g>
+
+    <!-- 第二行：查询 -->
+    <g text-anchor='middle' font-size='10.5' fill='#515154'>
+      <rect x='142' y='144' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='215' y='172'>原样嵌入</text>
+
+      <rect x='292' y='144' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='365' y='172'>HyDE · 多查询改写</text>
+
+      <rect x='442' y='144' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='515' y='172'>路由 + 元数据过滤</text>
+
+      <rect x='592' y='144' width='146' height='48' rx='8' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.45'/>
+      <text x='665' y='172' fill='#1d1d1f'>Agent 自己改写</text>
+    </g>
+
+    <!-- 第三行：召回 -->
+    <g text-anchor='middle' font-size='10.5' fill='#515154'>
+      <rect x='142' y='212' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='215' y='240'>top-k 余弦</text>
+
+      <rect x='292' y='212' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='365' y='240'>BM25 + 向量混合</text>
+
+      <rect x='442' y='212' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='515' y='240'>多路召回 + RRF</text>
+
+      <rect x='592' y='212' width='146' height='48' rx='8' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.45'/>
+      <text x='665' y='240' fill='#1d1d1f'>检索变成工具</text>
+    </g>
+
+    <!-- 第四行：重排 -->
+    <g text-anchor='middle' font-size='10.5' fill='#515154'>
+      <rect x='142' y='280' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='215' y='308'>—</text>
+
+      <rect x='292' y='280' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='365' y='308'>cross-encoder 精排</text>
+
+      <rect x='442' y='280' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='515' y='308'>重排 + 上下文压缩</text>
+
+      <rect x='592' y='280' width='146' height='48' rx='8' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.45'/>
+      <text x='665' y='308' fill='#1d1d1f'>LLM 打分 / 自评</text>
+    </g>
+
+    <!-- 第五行：编排 -->
+    <g text-anchor='middle' font-size='10.5' fill='#515154'>
+      <rect x='142' y='348' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='215' y='376'>单次管道</text>
+
+      <rect x='292' y='348' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='365' y='376'>前后处理串联</text>
+
+      <rect x='442' y='348' width='146' height='48' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='515' y='376'>Self-RAG · CRAG</text>
+
+      <rect x='592' y='348' width='146' height='48' rx='8' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.45'/>
+      <text x='665' y='376' fill='#1d1d1f'>Agent 循环 · 多 Agent</text>
+    </g>
+
+    <text x='380' y='418' font-size='10.5' fill='#86868b' text-anchor='middle'>同一个环节上，越往右，「做不做、怎么做」越少由代码写死</text>
+  </g>
+</svg>
