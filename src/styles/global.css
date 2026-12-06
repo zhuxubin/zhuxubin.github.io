@@ -35,6 +35,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -272,6 +276,20 @@ button {
   color: var(--color-tertiary);
 }
 
+/* 命中高亮（搜索结果） */
+.post-card mark {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.post-card .tag mark {
+  background: transparent;
+  padding: 0;
+  color: var(--color-accent-hover);
+}
+
 /* 标签 */
 .tag {
   display: inline-block;
@@ -313,6 +331,46 @@ a.tag:hover {
   font-size: 16px;
   line-height: 1.6;
   color: var(--color-secondary);
+}
+
+/* 搜索框（列表页） */
+.post-search {
+  margin-top: 20px;
+  max-width: 420px;
+}
+
+.post-search-input {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.post-search-input::placeholder {
+  color: var(--color-secondary);
+}
+
+.post-search-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background: var(--color-background);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.post-empty {
+  font-size: 15px;
+  color: var(--color-secondary);
+  padding: 8px 0 40px;
 }
 
 /* 标签云 */

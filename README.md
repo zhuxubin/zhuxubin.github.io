@@ -1,10 +1,10 @@
 # 个人主页
 
-Astro 博客：Markdown 写作，构建时生成静态 HTML，部署到 GitHub Pages（项目站）。
+Astro 博客：Markdown 写作，构建时生成静态 HTML，部署到 GitHub Pages（用户站）。
 
-- 站点地址：https://zhuxubin.github.io/web/
+- 站点地址：https://zhuxubin.github.io/
 - 内容目录：`src/content/posts/`
-- 站点配置：`astro.config.mjs`（`site` 与 `base` 改仓库名时同步修改）
+- 站点配置：`astro.config.mjs`（`site`）
 
 ## 本地开发
 
@@ -13,7 +13,7 @@ Astro 博客：Markdown 写作，构建时生成静态 HTML，部署到 GitHub P
 ```sh
 export PATH="/usr/local/opt/node@24/bin:$PATH"
 pnpm install
-pnpm dev        # http://localhost:4321/web/
+pnpm dev        # http://localhost:4321/
 ```
 
 构建与预览：
@@ -40,7 +40,7 @@ draft: false
 ```
 
 - `draft: true` 的文章不会生成页面、不出现在列表、不进 RSS。
-- 图片放 `public/images/<slug>/`，正文用 `/images/<slug>/xxx.png` 引用（构建时会自动补站点 base 前缀）。
+- 图片放 `public/images/<slug>/`，正文用 `/images/<slug>/xxx.png` 引用（站点在根路径，构建时原样输出）。
 - 提示框语法：
 
 ```md
@@ -58,8 +58,8 @@ draft: false
 
 ## 部署
 
-1. 在 GitHub 上创建仓库 `web`（不要勾选初始化 README）。
-2. 本地执行 `git remote add origin git@github.com:zhuxubin/web.git` 后推送 `main`。
+1. 在 GitHub 上创建仓库 `zhuxubin.github.io`（用户站，仓库名必须与账号名一致；不要勾选初始化 README）。
+2. 本地执行 `git remote add origin git@github.com:zhuxubin/zhuxubin.github.io.git` 后推送 `main`。
 3. 仓库 Settings → Pages → Source 选 **GitHub Actions**。
 4. 之后每次推送 `main`，`.github/workflows/deploy.yml` 会自动构建并发布。
 

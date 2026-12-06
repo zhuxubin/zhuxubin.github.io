@@ -2,22 +2,212 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Pagination from '../../components/Pagination.astro';
-import { getPublishedPosts, PAGE_SIZE } from '../../lib/posts';
+import { getPublishedPosts, PAGE_SIZE, formatDate, toIsoDateTime } from '../../lib/posts';
+import { routes } from '../../lib/url';
 
 const posts = await getPublishedPosts();
 const shown = posts.slice(0, PAGE_SIZE);
 const lastPage = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+
+const searchIndex = posts.map((post) => ({
+  href: routes.post(post.id),
+  title: post.data.title,
+  description: post.data.description,
+  tags: post.data.tags.map((tag) => ({ name: tag, href: routes.tag(tag) })),
+  date: formatDate(post.data.date),
+  iso: toIsoDateTime(post.data.date),
+}));
 ---
 
 <BaseLayout title="文章" description="按时间倒序排列的全部文章。">
   <main class="container list-main">
     <header class="page-header">
       <h1 class="page-title">文章</h1>
-      <p class="page-desc">共 {posts.length} 篇，按时间倒序。</p>
+      <p class="page-desc" data-search-status aria-live="polite">共 {posts.length} 篇，按时间倒序。</p>
+      <div class="post-search">
+        <input
+          class="post-search-input"
+          type="search"
+          placeholder="搜索标题、摘要或标签，按 / 聚焦"
+          aria-label="搜索文章"
+          autocomplete="off"
+          spellcheck="false"
+          data-search-input
+        />
+      </div>
     </header>
-    <div class="post-list">
+    <div class="post-list" data-search-base>
       {shown.map((post) => <PostCard post={post} />)}
     </div>
+    <p class="post-empty" data-search-empty hidden>没有匹配的文章，换个关键词试试。</p>
+    <div class="post-list" data-search-results hidden></div>
     <Pagination currentPage={1} lastPage={lastPage} />
   </main>
 </BaseLayout>
+
+<script type="application/json" id="post-search-index" is:inline set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')}></script>
+
+<script>
+  interface IndexedPost {
+    href: string;
+    title: string;
+    description: string;
+    tags: { name: string; href: string }[];
+    date: string;
+    iso: string;
+  }
+
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+  const baseList = document.querySelector<HTMLElement>('[data-search-base]');
+  const resultList = document.querySelector<HTMLElement>('[data-search-results]');
+  const emptyHint = document.querySelector<HTMLElement>('[data-search-empty]');
+  const status = document.querySelector<HTMLElement>('[data-search-status]');
+  const pagination = document.querySelector<HTMLElement>('.pagination');
+  const indexElement = document.getElementById('post-search-index');
+
+  const indexed: IndexedPost[] = indexElement?.textContent
+    ? JSON.parse(indexElement.textContent)
+    : [];
+  const haystacks = indexed.map((post) =>
+    [post.title, post.description, ...post.tags.map((tag) => tag.name)]
+      .join(' ')
+      .toLowerCase(),
+  );
+  const totalText = status?.textContent?.trim() ?? '';
+
+  /** 把命中的关键词包进 <mark>；逐段切分文本节点，不拼 HTML。 */
+  function highlight(text: string, tokens: string[]): DocumentFragment {
+    const fragment = document.createDocumentFragment();
+    const lower = text.toLowerCase();
+    const ranges: [number, number][] = [];
+
+    for (const token of tokens) {
+      let from = lower.indexOf(token);
+      while (from !== -1) {
+        ranges.push([from, from + token.length]);
+        from = lower.indexOf(token, from + token.length);
+      }
+    }
+
+    if (ranges.length === 0) {
+      fragment.append(text);
+      return fragment;
+    }
+
+    ranges.sort((a, b) => a[0] - b[0]);
+    let cursor = 0;
+    for (const [start, end] of ranges) {
+      const from = Math.max(start, cursor);
+      const to = Math.max(end, cursor);
+      if (to <= from) continue;
+      if (from > cursor) fragment.append(text.slice(cursor, from));
+      const mark = document.createElement('mark');
+      mark.textContent = text.slice(from, to);
+      fragment.append(mark);
+      cursor = to;
+    }
+    if (cursor < text.length) fragment.append(text.slice(cursor));
+
+    return fragment;
+  }
+
+  /** 结果卡片与 components/PostCard.astro 保持同一套结构与类名。 */
+  function buildCard(post: IndexedPost, tokens: string[]): HTMLElement {
+    const article = document.createElement('article');
+    article.className = 'post-card';
+
+    const meta = document.createElement('div');
+    meta.className = 'post-card-meta';
+
+    const time = document.createElement('time');
+    time.dateTime = post.iso;
+    time.textContent = post.date;
+    meta.append(time);
+
+    for (const tag of post.tags) {
+      const tagLink = document.createElement('a');
+      tagLink.className = 'tag';
+      tagLink.href = tag.href;
+      tagLink.append(highlight(tag.name, tokens));
+      meta.append(tagLink);
+    }
+
+    const title = document.createElement('h2');
+    title.className = 'post-card-title';
+    const titleLink = document.createElement('a');
+    titleLink.href = post.href;
+    titleLink.append(highlight(post.title, tokens));
+    title.append(titleLink);
+
+    const desc = document.createElement('p');
+    desc.className = 'post-card-desc';
+    desc.append(highlight(post.description, tokens));
+
+    article.append(meta, title, desc);
+    return article;
+  }
+
+  function render(rawQuery: string): void {
+    if (!baseList || !resultList || !emptyHint) return;
+
+    const tokens = rawQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const searching = tokens.length > 0;
+    const matches = searching
+      ? indexed.filter((_, i) => tokens.every((token) => haystacks[i].includes(token)))
+      : [];
+
+    baseList.hidden = searching;
+    if (pagination) pagination.hidden = searching;
+    resultList.hidden = !searching;
+    emptyHint.hidden = !searching || matches.length > 0;
+
+    if (searching) {
+      resultList.replaceChildren(...matches.map((post) => buildCard(post, tokens)));
+      if (status) status.textContent = `匹配 ${matches.length} 篇`;
+    } else {
+      resultList.replaceChildren();
+      if (status) status.textContent = totalText;
+    }
+  }
+
+  function syncUrl(rawQuery: string): void {
+    const url = new URL(window.location.href);
+    const query = rawQuery.trim();
+    if (query) {
+      url.searchParams.set('q', query);
+    } else {
+      url.searchParams.delete('q');
+    }
+    window.history.replaceState(null, '', url);
+  }
+
+  if (input) {
+    const initial = new URLSearchParams(window.location.search).get('q') ?? '';
+    if (initial) {
+      input.value = initial;
+      render(initial);
+    }
+
+    input.addEventListener('input', () => {
+      render(input.value);
+      syncUrl(input.value);
+    });
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      input.value = '';
+      render('');
+      syncUrl('');
+      input.blur();
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    event.preventDefault();
+    input?.focus();
+  });
+</script>
