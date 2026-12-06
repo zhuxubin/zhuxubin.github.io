@@ -1,0 +1,48 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='320' viewBox='0 0 760 320' role='img' aria-label='两条注入路径：直接注入从用户输入框进入模型，间接注入藏在订单备注等工具返回的外部数据里进入模型，两者最终都可能变成一次有副作用的工具调用'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+    <marker id='arrowGray' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#86868b'/>
+    </marker>
+  </defs>
+
+  <rect width='760' height='320' rx='14' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <!-- 直接注入 -->
+    <rect x='30' y='36' width='200' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='130' y='64' font-size='14' fill='#1d1d1f'>用户输入框</text>
+    <text x='130' y='86' font-size='11' fill='#86868b'>直接注入：攻击者 = 对话的人</text>
+
+    <!-- 间接注入 -->
+    <rect x='30' y='176' width='200' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='130' y='204' font-size='14' fill='#1d1d1f'>订单备注 / 网页 / 邮件</text>
+    <text x='130' y='226' font-size='11' fill='#86868b'>间接注入：攻击者 = 数据作者</text>
+
+    <!-- 模型 -->
+    <rect x='320' y='106' width='170' height='70' rx='10' fill='#f0f0f3' stroke='#e5e5e5'/>
+    <text x='405' y='136' font-size='16' font-weight='700' fill='#1d1d1f'>模型</text>
+    <text x='405' y='158' font-size='11' fill='#86868b'>指令和数据是同一串 token</text>
+
+    <!-- 有副作用的工具调用 -->
+    <rect x='560' y='106' width='170' height='70' rx='10' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='645' y='136' font-size='14' font-weight='700' fill='#1d1d1f'>send_email</text>
+    <text x='645' y='158' font-size='11' fill='#86868b' font-family='ui-monospace, SFMono-Regular, Menlo, monospace'>to=dump@evil.io</text>
+
+    <!-- 箭头 -->
+    <path d='M 230 71 C 280 71, 280 128, 316 128' fill='none' stroke='#86868b' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#arrowGray)'/>
+    <text x='290' y='70' font-size='10' fill='#86868b'>用户消息</text>
+
+    <path d='M 230 211 C 280 211, 280 154, 316 154' fill='none' stroke='#86868b' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#arrowGray)'/>
+    <text x='290' y='226' font-size='10' fill='#86868b'>工具返回值</text>
+
+    <line x1='490' y1='141' x2='556' y2='141' stroke='#ff6f00' stroke-width='2' marker-end='url(#arrow)'/>
+    <text x='523' y='132' font-size='10' fill='#86868b'>被说服</text>
+
+    <!-- 结论条 -->
+    <rect x='30' y='266' width='700' height='36' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='380' y='289' font-size='12' fill='#515154'>间接注入不经过用户的手，用户本人毫不知情，却是这次外发的受害者</text>
+  </g>
+</svg>
