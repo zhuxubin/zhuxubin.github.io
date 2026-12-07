@@ -1,0 +1,72 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='420' viewBox='0 0 760 420' role='img' aria-label='评测闭环：观测、发现 bad case、归因分类、沉淀评测集，然后修复、离线回归、灰度、全量上线，再回到观测'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+    <marker id='arrow-gray' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#8e8e93'/>
+    </marker>
+  </defs>
+
+  <rect width='760' height='420' rx='16' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+    <text x='40' y='46' font-size='11' fill='#6e6e73'>发现问题</text>
+    <text x='40' y='384' font-size='11' fill='#6e6e73'>解决问题</text>
+
+    <!-- 上排：左到右 -->
+    <rect x='40' y='70' width='150' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='115' y='99' font-size='13' fill='#1d1d1f' text-anchor='middle'>① 观测</text>
+    <text x='115' y='120' font-size='10.5' fill='#6e6e73' text-anchor='middle'>trace + 线上指标</text>
+
+    <rect x='220' y='70' width='150' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='295' y='99' font-size='13' fill='#1d1d1f' text-anchor='middle'>② 发现 bad case</text>
+    <text x='295' y='120' font-size='10.5' fill='#6e6e73' text-anchor='middle'>反馈 · 规则 · 抽样</text>
+
+    <rect x='400' y='70' width='150' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='475' y='99' font-size='13' fill='#1d1d1f' text-anchor='middle'>③ 归因分类</text>
+    <text x='475' y='120' font-size='10.5' fill='#6e6e73' text-anchor='middle'>找第一个出错的环节</text>
+
+    <rect x='580' y='70' width='150' height='70' rx='10' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.6'/>
+    <text x='655' y='99' font-size='13' fill='#1d1d1f' text-anchor='middle'>④ 沉淀评测集</text>
+    <text x='655' y='120' font-size='10.5' fill='#515154' text-anchor='middle'>先进集，再动手修</text>
+
+    <line x1='194' y1='105' x2='216' y2='105' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+    <line x1='374' y1='105' x2='396' y2='105' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+    <line x1='554' y1='105' x2='576' y2='105' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+
+    <!-- 右侧向下 -->
+    <line x1='655' y1='144' x2='655' y2='266' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+
+    <!-- 下排：右到左 -->
+    <rect x='580' y='270' width='150' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='655' y='299' font-size='13' fill='#1d1d1f' text-anchor='middle'>⑤ 修复</text>
+    <text x='655' y='320' font-size='10.5' fill='#6e6e73' text-anchor='middle'>数据 / 检索 / 提示词</text>
+
+    <rect x='400' y='270' width='150' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='475' y='299' font-size='13' fill='#1d1d1f' text-anchor='middle'>⑥ 离线回归</text>
+    <text x='475' y='320' font-size='10.5' fill='#6e6e73' text-anchor='middle'>修好了什么，弄坏了什么</text>
+
+    <rect x='220' y='270' width='150' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='295' y='299' font-size='13' fill='#1d1d1f' text-anchor='middle'>⑦ 灰度</text>
+    <text x='295' y='320' font-size='10.5' fill='#6e6e73' text-anchor='middle'>5% 流量 · 对照组</text>
+
+    <rect x='40' y='270' width='150' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='115' y='299' font-size='13' fill='#1d1d1f' text-anchor='middle'>⑧ 全量上线</text>
+    <text x='115' y='320' font-size='10.5' fill='#6e6e73' text-anchor='middle'>回到观测，继续转</text>
+
+    <line x1='576' y1='305' x2='554' y2='305' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+    <line x1='396' y1='305' x2='374' y2='305' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+    <line x1='216' y1='305' x2='194' y2='305' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+
+    <!-- 左侧向上 -->
+    <line x1='115' y1='266' x2='115' y2='144' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+
+    <!-- 评测集供给回归 -->
+    <path d='M 610 144 C 590 200, 530 220, 500 266' fill='none' stroke='#8e8e93' stroke-width='1.2' stroke-dasharray='4 4' marker-end='url(#arrow-gray)'/>
+    <text x='560' y='214' font-size='10.5' fill='#6e6e73'>回归用例</text>
+
+    <text x='385' y='196' font-size='12' fill='#515154' text-anchor='middle'>每转一圈，评测集多几条用例</text>
+    <text x='385' y='216' font-size='11' fill='#6e6e73' text-anchor='middle'>它是这个环里唯一会持续增长的资产</text>
+  </g>
+</svg>

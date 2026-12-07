@@ -1,0 +1,57 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='410' viewBox='0 0 760 410' role='img' aria-label='RAGAS 指标与 RAG 链路的对应关系：AnswerRelevancy 比较问题和回答；Faithfulness 比较检索结果和回答；ContextRecall 和 ContextPrecision 比较检索结果和参考答案；FactualCorrectness 比较回答和参考答案；底部是 A300 事故的打分'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#8e8e93'/>
+    </marker>
+  </defs>
+  <rect width='760' height='410' rx='16' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+    <!-- AnswerRelevancy：问题 ↔ 回答 -->
+    <path d='M 75 74 C 75 38, 660 38, 660 74' fill='none' stroke='#8e8e93' stroke-width='1.2' stroke-dasharray='4 3'/>
+    <text x='367' y='34' font-size='11.5' fill='#515154' text-anchor='middle'>AnswerRelevancy：答没答到问题上 · 无需参考答案，可上线</text>
+
+    <!-- 链路 -->
+    <rect x='30' y='74' width='90' height='44' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='75' y='101' font-size='13' fill='#1d1d1f' text-anchor='middle'>问题</text>
+    <line x1='124' y1='96' x2='156' y2='96' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='160' y='74' width='90' height='44' rx='22' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='205' y='101' font-size='12' fill='#6e6e73' text-anchor='middle'>检索</text>
+    <line x1='254' y1='96' x2='286' y2='96' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='290' y='74' width='130' height='44' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='355' y='101' font-size='13' fill='#1d1d1f' text-anchor='middle'>检索结果</text>
+    <line x1='424' y1='96' x2='456' y2='96' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='460' y='74' width='90' height='44' rx='22' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='505' y='101' font-size='12' fill='#6e6e73' text-anchor='middle'>生成</text>
+    <line x1='554' y1='96' x2='586' y2='96' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='590' y='74' width='140' height='44' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='660' y='101' font-size='13' fill='#1d1d1f' text-anchor='middle'>回答</text>
+
+    <!-- Faithfulness：检索结果 ↔ 回答 -->
+    <path d='M 370 118 L 370 150 L 640 150 L 640 118' fill='none' stroke='#ff6f00' stroke-width='1.8'/>
+    <text x='505' y='172' font-size='11.5' fill='#ff6f00' text-anchor='middle'>Faithfulness：回答是否都有检索结果撑腰</text>
+    <text x='505' y='189' font-size='11' fill='#ff6f00' text-anchor='middle'>无需参考答案，可上线</text>
+
+    <!-- 参考答案 -->
+    <rect x='380' y='250' width='200' height='44' rx='8' fill='#ffffff' stroke='#8e8e93' stroke-dasharray='5 4'/>
+    <text x='480' y='270' font-size='13' fill='#1d1d1f' text-anchor='middle'>参考答案</text>
+    <text x='480' y='286' font-size='10.5' fill='#6e6e73' text-anchor='middle'>离线评测集里才有</text>
+
+    <!-- ContextRecall / Precision：检索结果 ↔ 参考答案 -->
+    <path d='M 310 118 L 310 272 L 380 272' fill='none' stroke='#515154' stroke-width='1.4'/>
+    <text x='290' y='206' font-size='11.5' fill='#1d1d1f' text-anchor='end'>ContextRecall / ContextPrecision</text>
+    <text x='290' y='224' font-size='11' fill='#515154' text-anchor='end'>该找的找到没有、噪声多不多</text>
+    <text x='290' y='241' font-size='11' fill='#6e6e73' text-anchor='end'>需参考答案 · 只能离线</text>
+
+    <!-- FactualCorrectness：回答 ↔ 参考答案 -->
+    <path d='M 715 118 L 715 272 L 580 272' fill='none' stroke='#515154' stroke-width='1.4'/>
+    <text x='705' y='212' font-size='11.5' fill='#1d1d1f' text-anchor='end'>FactualCorrectness</text>
+    <text x='705' y='229' font-size='11' fill='#515154' text-anchor='end'>最终事实对不对</text>
+    <text x='705' y='246' font-size='11' fill='#6e6e73' text-anchor='end'>需参考答案</text>
+
+    <!-- A300 示例 -->
+    <rect x='30' y='320' width='700' height='66' rx='10' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.6'/>
+    <text x='380' y='347' font-size='12.5' fill='#1d1d1f' text-anchor='middle'>A300 事故：ContextRecall 0.0 · Faithfulness 1.0 · FactualCorrectness 0.0</text>
+    <text x='380' y='369' font-size='11.5' fill='#515154' text-anchor='middle'>回答忠实地复述了一份过期手册，第一个出错的环节在检索段</text>
+  </g>
+</svg>

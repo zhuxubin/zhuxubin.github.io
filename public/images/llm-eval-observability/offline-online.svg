@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='420' viewBox='0 0 760 420' role='img' aria-label='离线评测与线上评测的分工：一次改动先跑离线回归作为发布门禁，再进入 5% 灰度对比对照组，最后全量并持续线上评测；离线有参考答案，线上没有参考答案只能看行为信号'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+  </defs>
+  <rect width='760' height='420' rx='16' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+    <!-- 时间线 -->
+    <line x1='40' y1='196' x2='716' y2='196' stroke='#ff6f00' stroke-width='1.5' marker-end='url(#arrow)'/>
+    <circle cx='70' cy='196' r='6' fill='#ff6f00'/>
+    <circle cx='250' cy='196' r='6' fill='#ff6f00'/>
+    <circle cx='450' cy='196' r='6' fill='#ff6f00'/>
+    <circle cx='630' cy='196' r='6' fill='#ff6f00'/>
+    <text x='70' y='222' font-size='11.5' fill='#1d1d1f' text-anchor='middle'>提交改动</text>
+    <text x='250' y='222' font-size='11.5' fill='#1d1d1f' text-anchor='middle'>发布门禁</text>
+    <text x='450' y='222' font-size='11.5' fill='#1d1d1f' text-anchor='middle'>灰度 2~3 天</text>
+    <text x='630' y='222' font-size='11.5' fill='#1d1d1f' text-anchor='middle'>全量</text>
+
+    <!-- 离线 -->
+    <text x='40' y='44' font-size='11' fill='#6e6e73'>离线评测：有参考答案，回答「这次改动对不对」</text>
+    <rect x='40' y='58' width='330' height='110' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='60' y='84' font-size='11.5' fill='#1d1d1f'>· 全量评测集，每条跑 3 次取多数</text>
+    <text x='60' y='106' font-size='11.5' fill='#1d1d1f'>· 按类别看通过率，不只看总分</text>
+    <text x='60' y='128' font-size='11.5' fill='#1d1d1f'>· 和基线比：修好了哪些、弄坏了哪些</text>
+    <text x='60' y='150' font-size='11.5' fill='#ff6f00'>· S1 用例 100% 通过，否则不准发</text>
+    <line x1='250' y1='168' x2='250' y2='188' stroke='#e5e5e5' stroke-dasharray='3 3'/>
+
+    <!-- 线上 -->
+    <text x='390' y='262' font-size='11' fill='#6e6e73'>线上评测：没有参考答案，回答「用户买不买账」</text>
+    <rect x='390' y='276' width='330' height='110' rx='10' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.6'/>
+    <text x='410' y='302' font-size='11.5' fill='#1d1d1f'>· 转人工率、30 秒内重复提问率</text>
+    <text x='410' y='324' font-size='11.5' fill='#1d1d1f'>· 抽样 judge：答案是否忠于检索内容</text>
+    <text x='410' y='346' font-size='11.5' fill='#1d1d1f'>· P95 延迟、单次对话成本</text>
+    <text x='410' y='368' font-size='11.5' fill='#1d1d1f'>· 全部和同期对照组比，不和上周比</text>
+    <line x1='450' y1='232' x2='450' y2='248' stroke='#e5e5e5' stroke-dasharray='3 3'/>
+
+    <text x='40' y='292' font-size='11' fill='#6e6e73'>离线挡住已知的错，</text>
+    <text x='40' y='312' font-size='11' fill='#6e6e73'>线上发现未知的错；</text>
+    <text x='40' y='332' font-size='11' fill='#6e6e73'>线上发现的错，</text>
+    <text x='40' y='352' font-size='11' fill='#6e6e73'>下一轮变成离线用例。</text>
+  </g>
+</svg>

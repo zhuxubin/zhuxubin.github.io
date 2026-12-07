@@ -1,0 +1,68 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='470' viewBox='0 0 760 470' role='img' aria-label='上一篇手写组件与 LangSmith、RAGAS 概念的对照：tracer 对应 traceable 加 metadata，点踩转人工对应 feedback，规则扫描对应线上评估器，cases.jsonl 对应 dataset，run_eval 对应 evaluate 实验，judge 对应 RAGAS 指标，agree.py 对应标注队列加自己算 TNR'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#8e8e93'/>
+    </marker>
+    <marker id='arrow-o' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#ff6f00'/>
+    </marker>
+  </defs>
+  <rect width='760' height='470' rx='16' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+    <text x='165' y='42' font-size='13' fill='#6e6e73' text-anchor='middle'>上一篇手写的</text>
+    <text x='535' y='42' font-size='13' fill='#6e6e73' text-anchor='middle'>换成工具后叫什么</text>
+
+    <!-- 1 -->
+    <rect x='40' y='64' width='250' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='56' y='87' font-size='12.5' fill='#1d1d1f'>tracer.py（每步记输入输出）</text>
+    <line x1='296' y1='82' x2='344' y2='82' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='350' y='64' width='370' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='366' y='87' font-size='12.5' fill='#1d1d1f'>@traceable + metadata（提示词版本、索引版本）</text>
+
+    <!-- 2 -->
+    <rect x='40' y='112' width='250' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='56' y='135' font-size='12.5' fill='#1d1d1f'>点踩 / 转人工 / 重复提问</text>
+    <line x1='296' y1='130' x2='344' y2='130' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='350' y='112' width='370' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='366' y='135' font-size='12.5' fill='#1d1d1f'>feedback，挂在对应的 trace 上</text>
+
+    <!-- 3 -->
+    <rect x='40' y='160' width='250' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='56' y='183' font-size='12.5' fill='#1d1d1f'>flag.py（规则扫描可疑回答）</text>
+    <line x1='296' y1='178' x2='344' y2='178' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='350' y='160' width='370' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='366' y='183' font-size='12.5' fill='#1d1d1f'>线上评估器：过滤条件 + 采样率，自动打分</text>
+
+    <!-- 4 -->
+    <rect x='40' y='208' width='250' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='56' y='231' font-size='12.5' fill='#1d1d1f'>cases.jsonl（评测集）</text>
+    <line x1='296' y1='226' x2='344' y2='226' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='350' y='208' width='370' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='366' y='231' font-size='12.5' fill='#1d1d1f'>dataset：自动版本 + tag，split 分回归 / 边界</text>
+
+    <!-- 5 -->
+    <rect x='40' y='256' width='250' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='56' y='279' font-size='12.5' fill='#1d1d1f'>run_eval.py（跑用例、比基线）</text>
+    <line x1='296' y1='274' x2='344' y2='274' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='350' y='256' width='370' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='366' y='279' font-size='12.5' fill='#1d1d1f'>evaluate() → 实验，两次实验逐条对比</text>
+
+    <!-- 6 -->
+    <rect x='40' y='304' width='250' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='56' y='327' font-size='12.5' fill='#1d1d1f'>judge()（判忠实度）</text>
+    <line x1='296' y1='322' x2='344' y2='322' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+    <rect x='350' y='304' width='370' height='36' rx='8' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='366' y='327' font-size='12.5' fill='#1d1d1f'>RAGAS 指标（Faithfulness 等），包成评估器</text>
+
+    <!-- 7 -->
+    <rect x='40' y='352' width='250' height='36' rx='8' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.6'/>
+    <text x='56' y='375' font-size='12.5' fill='#1d1d1f'>agree.py（校准 judge）</text>
+    <line x1='296' y1='370' x2='344' y2='370' stroke='#ff6f00' stroke-width='1.2' marker-end='url(#arrow-o)'/>
+    <rect x='350' y='352' width='370' height='36' rx='8' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.6'/>
+    <text x='366' y='375' font-size='12.5' fill='#1d1d1f'>标注队列收集人工判断，TNR 和阈值仍要自己算</text>
+
+    <text x='380' y='426' font-size='12' fill='#ff6f00' text-anchor='middle'>工具接不走的：写备注找规律、决定哪条进集、给 judge 定阈值</text>
+    <text x='380' y='448' font-size='11' fill='#6e6e73' text-anchor='middle'>工具接走的是存储、界面和调度；判断还是人的活</text>
+  </g>
+</svg>

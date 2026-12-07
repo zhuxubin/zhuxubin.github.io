@@ -1,0 +1,76 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='440' viewBox='0 0 760 440' role='img' aria-label='bad case 归因树：沿着 trace 从前往后找第一个出错的环节，分成理解错、知识缺失、检索错、生成错、工具错、产品边界六类，每类对应不同的修复负责人'>
+  <defs>
+    <marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+      <path d='M 0 0 L 10 5 L 0 10 z' fill='#8e8e93'/>
+    </marker>
+  </defs>
+  <rect width='760' height='440' rx='16' fill='#f5f5f7'/>
+
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+    <text x='40' y='44' font-size='11' fill='#6e6e73'>沿着 trace 从前往后问</text>
+    <text x='330' y='44' font-size='11' fill='#6e6e73'>归为</text>
+    <text x='520' y='44' font-size='11' fill='#6e6e73'>谁来修 / 怎么修</text>
+
+    <!-- rows: question | category | fix -->
+    <g>
+      <rect x='40' y='58' width='270' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='56' y='80' font-size='11.5' fill='#1d1d1f'>改写 / 意图识别把问题理解歪了？</text>
+      <text x='56' y='97' font-size='10' fill='#6e6e73'>看 rewrite span 的输出</text>
+      <line x1='314' y1='83' x2='326' y2='83' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+      <rect x='330' y='58' width='170' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='415' y='88' font-size='12' fill='#1d1d1f' text-anchor='middle'>理解错</text>
+      <text x='520' y='80' font-size='11' fill='#515154'>改写提示词、补意图样例</text>
+      <text x='520' y='97' font-size='10' fill='#6e6e73'>算法</text>
+    </g>
+    <g>
+      <rect x='40' y='118' width='270' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='56' y='140' font-size='11.5' fill='#1d1d1f'>知识库里压根没有答案？</text>
+      <text x='56' y='157' font-size='10' fill='#6e6e73'>人工去原始资料里搜一遍</text>
+      <line x1='314' y1='143' x2='326' y2='143' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+      <rect x='330' y='118' width='170' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='415' y='148' font-size='12' fill='#1d1d1f' text-anchor='middle'>知识缺失</text>
+      <text x='520' y='140' font-size='11' fill='#515154'>补文档；补之前应该拒答</text>
+      <text x='520' y='157' font-size='10' fill='#6e6e73'>业务 / 内容运营</text>
+    </g>
+    <g>
+      <rect x='40' y='178' width='270' height='50' rx='10' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.6'/>
+      <text x='56' y='200' font-size='11.5' fill='#1d1d1f'>有答案，但没召回、没排上来？</text>
+      <text x='56' y='217' font-size='10' fill='#6e6e73'>看 retrieval / rerank 的文档 id</text>
+      <line x1='314' y1='203' x2='326' y2='203' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+      <rect x='330' y='178' width='170' height='50' rx='10' fill='#fff3e0' stroke='#ff6f00' stroke-opacity='0.6'/>
+      <text x='415' y='208' font-size='12' fill='#1d1d1f' text-anchor='middle'>检索错（最常见）</text>
+      <text x='520' y='200' font-size='11' fill='#515154'>切块、元数据过滤、混合检索</text>
+      <text x='520' y='217' font-size='10' fill='#6e6e73'>算法 / 数据</text>
+    </g>
+    <g>
+      <rect x='40' y='238' width='270' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='56' y='260' font-size='11.5' fill='#1d1d1f'>资料给对了，答案还是错？</text>
+      <text x='56' y='277' font-size='10' fill='#6e6e73'>对照 chat span 的输入和输出</text>
+      <line x1='314' y1='263' x2='326' y2='263' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+      <rect x='330' y='238' width='170' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='415' y='268' font-size='12' fill='#1d1d1f' text-anchor='middle'>生成错</text>
+      <text x='520' y='260' font-size='11' fill='#515154'>提示词、换模型、加引用约束</text>
+      <text x='520' y='277' font-size='10' fill='#6e6e73'>算法</text>
+    </g>
+    <g>
+      <rect x='40' y='298' width='270' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='56' y='320' font-size='11.5' fill='#1d1d1f'>工具选错、参数错、接口报错？</text>
+      <text x='56' y='337' font-size='10' fill='#6e6e73'>看 execute_tool span 的参数和结果</text>
+      <line x1='314' y1='323' x2='326' y2='323' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+      <rect x='330' y='298' width='170' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='415' y='328' font-size='12' fill='#1d1d1f' text-anchor='middle'>工具错</text>
+      <text x='520' y='320' font-size='11' fill='#515154'>工具描述、参数校验、接口修复</text>
+      <text x='520' y='337' font-size='10' fill='#6e6e73'>算法 / 后端</text>
+    </g>
+    <g>
+      <rect x='40' y='358' width='270' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='56' y='380' font-size='11.5' fill='#1d1d1f'>每一步都没错，用户还是不满意？</text>
+      <text x='56' y='397' font-size='10' fill='#6e6e73'>问的是系统本就不该答的事</text>
+      <line x1='314' y1='383' x2='326' y2='383' stroke='#8e8e93' stroke-width='1.2' marker-end='url(#arrow)'/>
+      <rect x='330' y='358' width='170' height='50' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+      <text x='415' y='388' font-size='12' fill='#1d1d1f' text-anchor='middle'>产品边界</text>
+      <text x='520' y='380' font-size='11' fill='#515154'>改话术、转人工、改需求</text>
+      <text x='520' y='397' font-size='10' fill='#6e6e73'>产品</text>
+    </g>
+  </g>
+</svg>
