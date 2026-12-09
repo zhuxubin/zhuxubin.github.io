@@ -25,3 +25,100 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
     </aside>
   )
 }
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
+  // 中文标题的 id 是未编码的原始 slug，不能用 link.hash（浏览器会把它转成百分号编码）
+  const headingIdOf = (link: HTMLAnchorElement) => (link.getAttribute('href') ?? '').replace(/^#/, '');
+  const sections = links
+    .map((link) => ({ link, heading: document.getElementById(headingIdOf(link)) }))
+    .filter((item): item is { link: HTMLAnchorElement; heading: HTMLElement } => item.heading !== null);
+
+  if (sections.length > 0) {
+    // 阅读线：与 html { scroll-padding-top: 96px } 对齐，点目录跳转后目标标题恰好压线
+    const READING_LINE = 96;
+    let active = -1;
+    let locked = false;
+    let ticking = false;
+    let unlockTimer: number | undefined;
+
+    const reveal = (link: HTMLAnchorElement) => {
+      const toc = link.closest<HTMLElement>('.toc');
+      if (!toc || toc.scrollHeight <= toc.clientHeight) return;
+      const gap = 12;
+      const linkRect = link.getBoundingClientRect();
+      const tocRect = toc.getBoundingClientRect();
+      if (linkRect.top < tocRect.top + gap) {
+        toc.scrollTop += linkRect.top - tocRect.top - gap;
+      } else if (linkRect.bottom > tocRect.bottom - gap) {
+        toc.scrollTop += linkRect.bottom - tocRect.bottom + gap;
+      }
+    };
+
+    const setActive = (index: number) => {
+      if (index === active) return;
+      active = index;
+      sections.forEach(({ link }, i) => {
+        const isActive = i === index;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (index >= 0) reveal(sections[index].link);
+    };
+
+    const update = () => {
+      ticking = false;
+      if (locked) return;
+
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const atBottom = scrollable > 0 && window.scrollY >= scrollable - 2;
+
+      let index = -1;
+      for (let i = 0; i < sections.length; i += 1) {
+        // 留 2px 容差：锚点落位常带分数像素（如 96.45），否则点目录后高亮会回跳到上一节
+        if (sections[i].heading.getBoundingClientRect().top > READING_LINE + 2) break;
+        index = i;
+      }
+      setActive(atBottom ? sections.length - 1 : index);
+    };
+
+    const requestTick = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    const releaseLock = () => {
+      window.clearTimeout(unlockTimer);
+      locked = false;
+      requestTick();
+    };
+
+    // 平滑滚动期间沿途标题会依次越线，锁定到滚动停止（150ms 无滚动）后再交还滚动计算
+    const holdLock = () => {
+      window.clearTimeout(unlockTimer);
+      unlockTimer = window.setTimeout(releaseLock, 150);
+    };
+
+    sections.forEach(({ link }, i) => {
+      link.addEventListener('click', () => {
+        setActive(i);
+        locked = true;
+        holdLock();
+      });
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (locked) holdLock();
+        else requestTick();
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', requestTick);
+
+    requestTick();
+  }
+</script>

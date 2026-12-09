@@ -489,6 +489,11 @@ a.tag:hover {
   font-size: 12.5px;
 }
 
+.toc-link.is-active {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
 /* 文章头 */
 .article-header {
   margin-bottom: 48px;
