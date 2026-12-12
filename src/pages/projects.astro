@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../lib/projects';
+import { url } from '../lib/url';
+---
+
+<BaseLayout
+  title="个人项目"
+  description="低并发宕机的个人项目：Markdown Viewer 桌面阅读器，以及内置 LangGraph 智能助手的进销存系统。"
+>
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title">个人项目</h1>
+      <p class="page-desc">业余写的一些工具和业务系统，源码都在 GitHub 上。</p>
+    </header>
+
+    <div class="project-grid">
+      {
+        projects.map((project) => (
+          <article class="project-card">
+            <button
+              type="button"
+              class="project-cover"
+              data-cover={url(project.cover)}
+              data-cover-alt={project.coverAlt}
+              aria-label={`放大查看 ${project.name} 截图`}
+            >
+              <img
+                src={url(project.cover)}
+                alt={project.coverAlt}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <div class="project-body">
+              <h2 class="project-name">
+                <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                  {project.name}
+                </a>
+              </h2>
+              <p class="project-tagline">{project.tagline}</p>
+              <ul class="project-highlights">
+                {project.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="project-stack">
+                {project.stack.map((item) => (
+                  <span class="tag">{item}</span>
+                ))}
+              </div>
+              <div class="project-links">
+                <a
+                  class="project-link"
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub 仓库 →
+                </a>
+                {project.extraLink && (
+                  <a
+                    class="project-link"
+                    href={project.extraLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.extraLink.label} →
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <dialog class="lightbox" id="project-lightbox" aria-label="项目截图">
+      <button type="button" class="lightbox-close" aria-label="关闭">×</button>
+      <img alt="" />
+    </dialog>
+  </main>
+</BaseLayout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#project-lightbox');
+  const dialogImage = dialog?.querySelector('img');
+
+  if (dialog && dialogImage) {
+    for (const trigger of document.querySelectorAll<HTMLButtonElement>('.project-cover')) {
+      trigger.addEventListener('click', () => {
+        dialogImage.src = trigger.dataset.cover ?? '';
+        dialogImage.alt = trigger.dataset.coverAlt ?? '';
+        dialog.showModal();
+      });
+    }
+
+    dialog.querySelector('.lightbox-close')?.addEventListener('click', () => dialog.close());
+
+    // 点遮罩关闭；点图片本身不关
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

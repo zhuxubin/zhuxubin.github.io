@@ -7,7 +7,7 @@ export function url(path: string): string {
   return `${base}${normalized}`;
 }
 
-/** 首页、列表页、详情页、标签页的地址约定。 */
+/** 首页、列表页、详情页、标签页、项目页的地址约定。 */
 export const routes = {
   home: () => url('/'),
   posts: (page = 1) =>
@@ -15,6 +15,7 @@ export const routes = {
   post: (slug: string) => url(`/posts/${slug}/`),
   tags: () => url('/tags/'),
   tag: (tag: string) => url(`/tags/${encodeURIComponent(tag)}/`),
+  projects: () => url('/projects/'),
   about: () => url('/about/'),
   rss: () => url('/rss.xml'),
 };
