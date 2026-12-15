@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='300' viewBox='0 0 640 300' role='img' aria-label='菜单页的分工：插件注册菜品类型和价格字段，主题提供 archive-dish 模板，区块绑定把价格字段接到段落上'>
+  <rect width='640' height='300' rx='14' fill='#f5f5f7'/>
+  <defs><marker id='a' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#86868b'/></marker></defs>
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <text x='320' y='36' font-size='14' font-weight='600' fill='#ff6f00'>/menu/ 这一页，插件和主题各出一半</text>
+
+    <rect x='20' y='60' width='260' height='120' rx='12' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='150' y='88' font-size='15' font-weight='600' fill='#1d1d1f'>插件 cafe-menu：有什么</text>
+    <text x='150' y='116' font-size='12' fill='#515154'>register_post_type( 'dish' )</text>
+    <text x='150' y='138' font-size='12' fill='#515154'>register_post_meta( 'price' )</text>
+    <text x='150' y='160' font-size='12' fill='#86868b'>换主题也还在</text>
+
+    <rect x='360' y='60' width='260' height='120' rx='12' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='490' y='88' font-size='15' font-weight='600' fill='#1d1d1f'>主题 cafe：长什么样</text>
+    <text x='490' y='116' font-size='12' fill='#515154'>templates/archive-dish.html</text>
+    <text x='490' y='138' font-size='12' fill='#515154'>三列网格 · 卡片样式</text>
+    <text x='490' y='160' font-size='12' fill='#86868b'>换主题就换一套样子</text>
+
+    <line x1='282' y1='120' x2='358' y2='120' stroke='#86868b' marker-end='url(#a)'/>
+    <text x='320' y='110' font-size='11' fill='#86868b'>区块绑定</text>
+
+    <rect x='120' y='204' width='400' height='62' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='320' y='230' font-size='13' fill='#1d1d1f'>段落区块的 content ← cafe/price ← price 字段</text>
+    <text x='320' y='252' font-size='12' fill='#86868b'>渲染结果：耶加雪菲手冲 · ¥32</text>
+  </g>
+</svg>

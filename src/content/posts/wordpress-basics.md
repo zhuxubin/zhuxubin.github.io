@@ -539,4 +539,4 @@ Elementor 流行，是因为在区块编辑器成熟之前，WordPress 自带的
 | WooCommerce | 电商插件 | `wp-content/plugins/` | 商品（CPT）、购物车、结账、订单；扩展靠它自己的钩子 |
 | Elementor | 页面构建器插件 | `wp-content/plugins/` | 拖拽搭页面，数据存在元数据里；停用后排版丢失 |
 
-这篇只讲了「是什么」和「怎么分工」。下一篇会动手从零写一个主题，把模板层级、`theme.json` 和钩子在一个真实的项目里串起来。
+这篇只讲了「是什么」和「怎么分工」。[下一篇](/posts/wordpress-theme-development/)会动手从零写一个主题，把模板层级、`theme.json` 和钩子在一个真实的项目里串起来。
