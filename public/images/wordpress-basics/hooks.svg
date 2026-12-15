@@ -1,0 +1,29 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='300' viewBox='0 0 640 300' role='img' aria-label='钩子：WordPress 执行流程上的挂载点。Action 在某个时刻做一件事，Filter 把一个值改了再交回去'>
+  <rect width='640' height='300' rx='14' fill='#f5f5f7'/>
+  <defs><marker id='a' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#86868b'/></marker></defs>
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <text x='320' y='36' font-size='14' font-weight='600' fill='#ff6f00'>核心在流程上留好挂载点，主题和插件往上挂函数</text>
+
+    <line x1='40' y1='90' x2='600' y2='90' stroke='#86868b' stroke-width='2' marker-end='url(#a)'/>
+    <g font-size='12' fill='#1d1d1f'>
+      <circle cx='90' cy='90' r='6' fill='#ff6f00'/><text x='90' y='72'>plugins_loaded</text>
+      <circle cx='220' cy='90' r='6' fill='#ff6f00'/><text x='220' y='72'>after_setup_theme</text>
+      <circle cx='330' cy='90' r='6' fill='#ff6f00'/><text x='330' y='72'>init</text>
+      <circle cx='430' cy='90' r='6' fill='#ff6f00'/><text x='430' y='72'>wp_head</text>
+      <circle cx='540' cy='90' r='6' fill='#ff6f00'/><text x='540' y='72'>wp_footer</text>
+    </g>
+    <text x='320' y='114' font-size='12' fill='#86868b'>一次请求的执行时间线（节选）</text>
+
+    <rect x='20' y='134' width='290' height='120' rx='12' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='165' y='162' font-size='16' font-weight='600' fill='#1d1d1f'>Action：到点了，做件事</text>
+    <text x='165' y='190' font-size='12' fill='#515154'>add_action( 'init', 注册菜品类型 )</text>
+    <text x='165' y='230' font-size='12' fill='#86868b'>不需要返回值</text>
+
+    <rect x='330' y='134' width='290' height='120' rx='12' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='475' y='162' font-size='16' font-weight='600' fill='#1d1d1f'>Filter：把值改一下，交回去</text>
+    <text x='475' y='190' font-size='12' fill='#515154'>add_filter( 'the_title', 加个前缀 )</text>
+    <text x='475' y='230' font-size='12' fill='#515154'>必须返回（修改后的）值</text>
+
+    <text x='320' y='282' font-size='12' fill='#86868b'>同一个钩子可以挂多个函数，按优先级数字从小到大执行，默认 10</text>
+  </g>
+</svg>

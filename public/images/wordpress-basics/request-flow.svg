@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='300' viewBox='0 0 640 300' role='img' aria-label='一次请求的旅程：URL 进入 index.php，加载核心、插件、主题，解析查询，按模板层级选出模板，输出 HTML'>
+  <rect width='640' height='300' rx='14' fill='#f5f5f7'/>
+  <defs><marker id='a' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#86868b'/></marker></defs>
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <text x='320' y='36' font-size='14' font-weight='600' fill='#ff6f00'>访问 /menu/ 时，WordPress 做了什么</text>
+
+    <rect x='20' y='62' width='110' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='75' y='92' font-size='15' fill='#1d1d1f'>请求</text>
+    <text x='75' y='114' font-size='12' fill='#86868b'>/menu/</text>
+
+    <rect x='150' y='62' width='150' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='225' y='92' font-size='15' fill='#1d1d1f'>加载</text>
+    <text x='225' y='114' font-size='12' fill='#86868b'>核心 → 插件 → 主题</text>
+
+    <rect x='320' y='62' width='140' height='70' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='390' y='92' font-size='15' fill='#1d1d1f'>解析查询</text>
+    <text x='390' y='114' font-size='12' fill='#86868b'>这是一个页面</text>
+
+    <rect x='480' y='62' width='140' height='70' rx='10' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='550' y='92' font-size='15' font-weight='600' fill='#1d1d1f'>选模板</text>
+    <text x='550' y='114' font-size='12' fill='#515154'>模板层级</text>
+
+    <line x1='130' y1='97' x2='148' y2='97' stroke='#86868b' marker-end='url(#a)'/>
+    <line x1='300' y1='97' x2='318' y2='97' stroke='#86868b' marker-end='url(#a)'/>
+    <line x1='460' y1='97' x2='478' y2='97' stroke='#86868b' marker-end='url(#a)'/>
+
+    <rect x='300' y='166' width='320' height='92' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='460' y='190' font-size='12' fill='#86868b'>从具体到通用，找到第一个存在的文件</text>
+    <text x='460' y='214' font-size='13' fill='#1d1d1f'>page-menu → page-12 → page</text>
+    <text x='460' y='238' font-size='13' fill='#1d1d1f'>→ singular → index</text>
+    <line x1='550' y1='132' x2='550' y2='164' stroke='#86868b' marker-end='url(#a)'/>
+
+    <rect x='20' y='166' width='250' height='92' rx='10' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='145' y='200' font-size='15' fill='#1d1d1f'>渲染模板，输出 HTML</text>
+    <text x='145' y='226' font-size='12' fill='#86868b'>每一步之间都有钩子可以插手</text>
+    <line x1='300' y1='212' x2='272' y2='212' stroke='#86868b' marker-end='url(#a)'/>
+
+    <text x='320' y='284' font-size='12' fill='#86868b'>经典主题找 .php 文件，区块主题找 templates/ 下同名的 .html 文件</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='300' viewBox='0 0 640 300' role='img' aria-label='主题与插件的分工：主题管呈现，换主题后外观变但功能和数据应该还在；插件管功能'>
+  <rect width='640' height='300' rx='14' fill='#f5f5f7'/>
+  <g font-family='-apple-system, PingFang SC, sans-serif' text-anchor='middle'>
+    <text x='320' y='36' font-size='14' font-weight='600' fill='#ff6f00'>判断标准：换掉主题之后，它还应该在吗？</text>
+
+    <rect x='20' y='56' width='290' height='190' rx='12' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='165' y='86' font-size='16' font-weight='600' fill='#1d1d1f'>主题：长什么样</text>
+    <g font-size='13' fill='#515154'>
+      <text x='165' y='120'>版式、配色、字体</text>
+      <text x='165' y='146'>页头页脚、文章页的排版</text>
+      <text x='165' y='172'>模板、样式、区块样式</text>
+    </g>
+    <text x='165' y='222' font-size='12' fill='#86868b'>换主题 → 外观变了，这是预期</text>
+
+    <rect x='330' y='56' width='290' height='190' rx='12' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='475' y='86' font-size='16' font-weight='600' fill='#1d1d1f'>插件：能做什么</text>
+    <g font-size='13' fill='#515154'>
+      <text x='475' y='120'>预约、表单、商城、SEO</text>
+      <text x='475' y='146'>自定义文章类型「菜品」</text>
+      <text x='475' y='172'>短代码、REST 接口、定时任务</text>
+    </g>
+    <text x='475' y='222' font-size='12' fill='#515154'>换主题 → 功能和数据都还在</text>
+
+    <text x='320' y='278' font-size='12' fill='#86868b'>把「菜品」类型注册在主题里，换主题那天菜单页就没了</text>
+  </g>
+</svg>

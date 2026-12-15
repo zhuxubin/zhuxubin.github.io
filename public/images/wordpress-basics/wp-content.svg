@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='300' viewBox='0 0 640 300' role='img' aria-label='WordPress 目录：核心文件升级时会被覆盖，wp-content 下的主题、插件、上传文件属于你，升级时保留'>
+  <rect width='640' height='300' rx='14' fill='#f5f5f7'/>
+  <g font-family='-apple-system, PingFang SC, sans-serif'>
+    <text x='320' y='36' font-size='14' font-weight='600' fill='#ff6f00' text-anchor='middle'>升级会覆盖什么，不会覆盖什么</text>
+
+    <rect x='20' y='56' width='250' height='200' rx='12' fill='#ffffff' stroke='#e5e5e5'/>
+    <text x='145' y='84' font-size='15' font-weight='600' fill='#1d1d1f' text-anchor='middle'>核心（升级时整体替换）</text>
+    <g font-size='13' fill='#515154'>
+      <text x='44' y='118'>wp-admin/　后台</text>
+      <text x='44' y='146'>wp-includes/　核心函数库</text>
+      <text x='44' y='174'>index.php、wp-*.php</text>
+    </g>
+    <text x='145' y='224' font-size='12' fill='#86868b' text-anchor='middle'>不要改这里的任何文件</text>
+
+    <rect x='290' y='56' width='330' height='200' rx='12' fill='#fff3e0' stroke='#ff6f00'/>
+    <text x='455' y='84' font-size='15' font-weight='600' fill='#1d1d1f' text-anchor='middle'>wp-content/（属于你，升级保留）</text>
+    <g font-size='13' fill='#515154'>
+      <text x='314' y='118'>themes/　　主题：网站长什么样</text>
+      <text x='314' y='146'>plugins/　　插件：网站能做什么</text>
+      <text x='314' y='174'>mu-plugins/　必用插件，不能在后台停用</text>
+      <text x='314' y='202'>uploads/　　媒体库上传的图片和文件</text>
+    </g>
+
+    <text x='20' y='284' font-size='12' fill='#86868b'>另外两样不在这张图里：wp-config.php（数据库连接等配置）和数据库本身（全部内容与设置）</text>
+  </g>
+</svg>
