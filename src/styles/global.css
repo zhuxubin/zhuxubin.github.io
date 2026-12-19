@@ -315,8 +315,8 @@ a.tag:hover {
 ------------------------------------------------------------------- */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   padding-bottom: 96px;
 }
 
@@ -339,7 +339,7 @@ a.tag:hover {
   transform: translateY(-1px);
 }
 
-/* 封面统一按 16:9 满幅裁切，两张截图的外框因此完全对齐；点击可看未裁切的大图 */
+/* 封面统一按 16:9 满幅裁切，各项目封面的外框因此完全对齐；点击可看未裁切的大图 */
 .project-cover {
   display: block;
   width: 100%;
@@ -432,12 +432,12 @@ body:has(.lightbox[open]) {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 14px;
-  padding: 24px 26px 26px;
+  gap: 12px;
+  padding: 20px 22px 22px;
 }
 
 .project-name {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -448,7 +448,7 @@ body:has(.lightbox[open]) {
 }
 
 .project-tagline {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--color-tertiary);
 }
@@ -458,7 +458,7 @@ body:has(.lightbox[open]) {
   flex-direction: column;
   gap: 6px;
   list-style: none;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--color-tertiary);
 }
@@ -991,6 +991,12 @@ body:has(.lightbox[open]) {
 
   .toc {
     display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

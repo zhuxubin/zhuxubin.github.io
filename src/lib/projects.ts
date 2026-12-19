@@ -48,4 +48,17 @@ export const projects: Project[] = [
     cover: '/images/projects/jxc.png',
     coverAlt: '进销存系统的供应商管理列表，右侧是 AI 智能助手对话面板',
   },
+  {
+    name: '轻练 + AI 教练',
+    tagline: '中文移动端 H5 健身训练应用，从挑动作、排计划到逐组训练，内置能出计划草稿和训练复盘的 AI 教练。',
+    highlights: [
+      '动作库筛选与中文搜索、计划编排、逐组训练与记录统计形成闭环，支持组间休息倒计时与语音播报。',
+      'AI 教练通过工具调用检索动作库，用自然语言生成可逐项调整、确认后生效的计划草稿。',
+      '训练结束自动生成复盘，写操作与长期偏好均需用户确认，SSE 流式输出，模型不可用时平滑降级。',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'AI Coach'],
+    repo: 'https://github.com/zhuxubin/fitness',
+    cover: '/images/projects/qinglian.png',
+    coverAlt: '轻练首页、动作库、训练记录与我的页面四屏展示',
+  },
 ];
